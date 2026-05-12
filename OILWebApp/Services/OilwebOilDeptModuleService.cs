@@ -29,6 +29,24 @@ namespace OILWebApp.Services
                 }).ToListAsync();
         }
 
+        // Get Sub Record
+        public async Task<OilwebOilDeptModuleModel> GetSubRecord(int sphere, int dcode, int deptModuleid)
+        {
+            return await _context.OilwebOilDeptModules
+                .Where(m =>
+                    m.SphereCode == sphere &&
+                    m.Dcode == dcode &&
+                    m.DeptModuleid == deptModuleid)
+                .Select(m => new OilwebOilDeptModuleModel
+                {
+                    Dcode = m.Dcode,
+                    SphereCode = m.SphereCode,
+                    DeptModuleid = m.DeptModuleid,
+                    DeptModuleName = m.DeptModuleName,
+                    ModuleType = m.ModuleType
+                }).FirstOrDefaultAsync();
+        }
+
         // Add Record
         public async Task<int> AddRecord(OilwebOilDeptModuleModel model)
         {

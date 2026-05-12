@@ -30,6 +30,25 @@ namespace OILWebApp.Services
                 }).ToListAsync();
         }
 
+        // Get Sub Record
+        public async Task<OilwebOilDeptEventModel> GetSubRecord(int? sphere, int? dcode, string deptEventId)
+        {
+            return await _context.OilwebOilDeptEvents
+                .Where(e =>
+                    e.SphereCode == sphere &&
+                    e.Dcode == dcode &&
+                    e.DeptEventId == deptEventId)
+                .Select(e => new OilwebOilDeptEventModel
+                {
+                    DeptEventId = e.DeptEventId,
+                    SphereCode = e.SphereCode,
+                    Dcode = e.Dcode,
+                    EventText = e.EventText,
+                    DatePublished = e.DatePublished,
+                    EventUrl = e.EventUrl
+                }).FirstOrDefaultAsync();
+        }
+
         // Add Record
         public async Task<int> AddRecord(OilwebOilDeptEventModel model)
         {

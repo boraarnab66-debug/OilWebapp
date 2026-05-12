@@ -1,7 +1,6 @@
 #nullable disable
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using OILWebApp.Models;
 using OILWebApp.Services.Interfaces;
 
@@ -9,13 +8,6 @@ namespace OILWebApp.Controllers
 {
     public class HomeController : Controller
     {
-        //private readonly ILogger<HomeController> _logger;
-
-        //public HomeController(ILogger<HomeController> logger)
-        //{
-        //    _logger = logger;
-        //}
-
         private readonly IOilwebOilDepartmentDetail _det;
         private readonly IOilwebOilDeptEvent _event;
         private readonly IOilwebOilDeptModule _module;
@@ -69,6 +61,28 @@ namespace OILWebApp.Controllers
             return RedirectToAction("Index");
         }
 
+        [HttpGet]
+        public async Task<IActionResult> EditDepartmentDetails(int sphere, int dcode, int modid, int submodid)
+        {
+            OilwebOilDepartmentDetailModel model = await _det.GetSubRecord(sphere, dcode, modid, submodid);
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditDepartmentDetails(OilwebOilDepartmentDetailModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            var result = await _det.UpdateRecord(model);
+            if (result != null)
+                return RedirectToAction("Index");
+            ViewBag.Error = "Failed to update record!";
+            return View(model);
+        }
+
         // Dept Event
         [HttpGet]
         public IActionResult CreateDeptEvent()
@@ -89,11 +103,34 @@ namespace OILWebApp.Controllers
             return RedirectToAction("Index");
         }
 
+        [HttpGet]
+        public async Task<IActionResult> EditDeptEvent(int? sphere, int? dcode, string deptEventId)
+        {
+            OilwebOilDeptEventModel model = await _event.GetSubRecord(sphere, dcode, deptEventId);
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditDeptEvent(OilwebOilDeptEventModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            var result = await _event.UpdateRecord(model);
+            if (result != null)
+                return RedirectToAction("Index");
+            ViewBag.Error = "Failed to update record!";
+            return View(model);
+        }
+
         // Dept Module
         [HttpGet]
         public IActionResult CreateDeptModule()
         {
-            return View();
+            OilwebOilDeptModuleModel model = new OilwebOilDeptModuleModel();
+            return View(model);
         }
 
         [HttpPost]
@@ -106,6 +143,28 @@ namespace OILWebApp.Controllers
             }
             int status = await _module.AddRecord(model);
             return RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> EditDeptModule(int sphere, int dcode, int deptModuleid)
+        {
+            OilwebOilDeptModuleModel model = await _module.GetSubRecord(sphere, dcode, deptModuleid);
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditDeptModule(OilwebOilDeptModuleModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            var result = await _module.UpdateRecord(model);
+            if (result != null)
+                return RedirectToAction("Index");
+            ViewBag.Error = "Failed to update record!";
+            return View(model);
         }
     }
 }

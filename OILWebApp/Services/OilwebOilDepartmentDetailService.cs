@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using OILWebApp.Models;
 using OILWebApp.Services.Interfaces;
+using System.Threading.Tasks;
 
 namespace OILWebApp.Services
 {
@@ -35,6 +36,30 @@ namespace OILWebApp.Services
                     IsActive = d.IsActive
                 }).ToListAsync();
         }
+
+        // Get Sub Record
+
+        public async Task<OilwebOilDepartmentDetailModel> GetSubRecord(int sphere, int dcode, int modid, int submodid)
+        {
+            return await _context.OilwebOilDepartmentDetails
+                .Where(d => d.SphereCode == sphere && d.Dcode == dcode && d.DeptModuleid == modid && d.DeptSubModid == submodid)
+                .Select(d => new OilwebOilDepartmentDetailModel
+                {
+                    SphereCode = d.SphereCode,
+                    Dcode = d.Dcode,
+                    HodPhoto = d.HodPhoto,
+                    HodMsg = d.HodMsg,
+                    Dname = d.Dname,
+                    DeptModuleid = d.DeptModuleid,
+                    DeptModuleName = d.DeptModuleName,
+                    ModuleType = d.ModuleType,
+                    DeptSubModid = d.DeptSubModid,
+                    DeptSubModuleText = d.DeptSubModuleText,
+                    DeptSubModuleContent = d.DeptSubModuleContent,
+                    IsActive = d.IsActive
+                }).FirstOrDefaultAsync();
+        }
+
 
         // Add Record
         public async Task<int> AddRecord(OilwebOilDepartmentDetailModel model)

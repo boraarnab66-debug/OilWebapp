@@ -1,0 +1,88 @@
+﻿@model OILWebApp.Models.OilwebOilDepartmentDetailModel
+
+@{
+    ViewData["Title"] = "EditDepartmentDetails";
+}
+
+<h1>EditDepartmentDetails</h1>
+
+<h4>OilwebOilDepartmentDetailModel</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="EditDepartmentDetails">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="SphereCode" class="control-label"></label>
+                <input asp-for="SphereCode" class="form-control" />
+                <span asp-validation-for="SphereCode" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Dcode" class="control-label"></label>
+                <input asp-for="Dcode" class="form-control" />
+                <span asp-validation-for="Dcode" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="HodPhoto" class="control-label"></label>
+                <input asp-for="HodPhoto" class="form-control" />
+                <span asp-validation-for="HodPhoto" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="HodMsg" class="control-label"></label>
+                <input asp-for="HodMsg" class="form-control" />
+                <span asp-validation-for="HodMsg" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Dname" class="control-label"></label>
+                <input asp-for="Dname" class="form-control" />
+                <span asp-validation-for="Dname" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DeptModuleid" class="control-label"></label>
+                <input asp-for="DeptModuleid" class="form-control" />
+                <span asp-validation-for="DeptModuleid" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DeptModuleName" class="control-label"></label>
+                <input asp-for="DeptModuleName" class="form-control" />
+                <span asp-validation-for="DeptModuleName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ModuleType" class="control-label"></label>
+                <input asp-for="ModuleType" class="form-control" />
+                <span asp-validation-for="ModuleType" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DeptSubModid" class="control-label"></label>
+                <input asp-for="DeptSubModid" class="form-control" />
+                <span asp-validation-for="DeptSubModid" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DeptSubModuleText" class="control-label"></label>
+                <input asp-for="DeptSubModuleText" class="form-control" />
+                <span asp-validation-for="DeptSubModuleText" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DeptSubModuleContent" class="control-label"></label>
+                <input asp-for="DeptSubModuleContent" class="form-control" />
+                <span asp-validation-for="DeptSubModuleContent" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="IsActive" /> @Html.DisplayNameFor(model => model.IsActive)
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -25,6 +25,67 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
+
+                        <!-- Department Detail -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" data-bs-toggle="dropdown">
+                                Department Detail
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="CreateDepartmentDetail">
+                                        Create
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="EditDepartmentDetails"
+                                       asp-route-sphere="1" asp-route-dcode="10" asp-route-modid="1" asp-route-submodid="1">
+                                        Edit
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- Dept Event -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" data-bs-toggle="dropdown">
+                                Dept Event
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="CreateDeptEvent">
+                                        Create
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="EditDeptEvent"
+                                       asp-route-sphere="1" asp-route-dcode="10" asp-route-deptEventId="EVT001">
+                                        Edit
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- Dept Module -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" data-bs-toggle="dropdown">
+                                Dept Module
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="CreateDeptModule">
+                                        Create
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="EditDeptModule"
+                                       asp-route-sphere="1" asp-route-dcode="10" asp-route-deptModuleid="1">
+                                        Edit
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
                     </ul>
                 </div>
             </div>
@@ -35,7 +96,6 @@
             @RenderBody()
         </main>
     </div>
-
     <footer class="border-top footer text-muted">
         <div class="container">
             &copy; 2026 - OILWebApp - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>

@@ -1,18 +1,20 @@
 using Microsoft.EntityFrameworkCore;
 using OILWebApp.Services;
+using OILWebApp.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
 
-// Add this - registers OilDbContext with the connection string
 builder.Services.AddDbContext<OilDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("OILDatabase")));
 
+builder.Services.AddScoped<IOilwebOilDepartmentDetail, OilwebOilDepartmentDetailService>();
+builder.Services.AddScoped<IOilwebOilDeptEvent, OilwebOilDeptEventService>();
+builder.Services.AddScoped<IOilwebOilDeptModule, OilwebOilDeptModuleService>();
+
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");

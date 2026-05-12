@@ -1,0 +1,84 @@
+﻿#nullable disable
+using Microsoft.EntityFrameworkCore;
+using OILWebApp.Models;
+using OILWebApp.Services.Interfaces;
+
+namespace OILWebApp.Services
+{
+    public class OilwebOilDeptEventService : IOilwebOilDeptEvent
+    {
+        private readonly OilDbContext _context;
+
+        public OilwebOilDeptEventService(OilDbContext context)
+        {
+            _context = context;
+        }
+
+        // Get Records
+        public async Task<List<OilwebOilDeptEventModel>> GetRecord(int? sphere, int? dcode)
+        {
+            return await _context.OilwebOilDeptEvents
+                .Where(e => e.SphereCode == sphere && e.Dcode == dcode)
+                .Select(e => new OilwebOilDeptEventModel
+                {
+                    DeptEventId = e.DeptEventId,
+                    SphereCode = e.SphereCode,
+                    Dcode = e.Dcode,
+                    EventText = e.EventText,
+                    DatePublished = e.DatePublished,
+                    EventUrl = e.EventUrl
+                }).ToListAsync();
+        }
+
+        // Add Record
+        public async Task<int> AddRecord(OilwebOilDeptEventModel model)
+        {
+            try
+            {
+                var entity = new OilwebOilDeptEvent
+                {
+                    DeptEventId = model.DeptEventId,
+                    SphereCode = model.SphereCode,
+                    Dcode = model.Dcode,
+                    EventText = model.EventText,
+                    DatePublished = model.DatePublished,
+                    EventUrl = model.EventUrl
+                };
+
+                await _context.OilwebOilDeptEvents.AddAsync(entity);
+                await _context.SaveChangesAsync();
+                return 1;
+            }
+            catch (Exception ex) 
+                {
+                    return 0;
+                }
+            }
+
+        // Update Record
+        public async Task<OilwebOilDeptEventModel> UpdateRecord(OilwebOilDeptEventModel model)
+        {
+            try
+            {
+                var existing = await _context.OilwebOilDeptEvents
+                    .FirstOrDefaultAsync(e =>
+                        e.DeptEventId == model.DeptEventId &&
+                        e.DatePublished == model.DatePublished);
+
+                if (existing == null) return null;
+
+                existing.SphereCode = model.SphereCode;
+                existing.Dcode = model.Dcode;
+                existing.EventText = model.EventText;
+                existing.EventUrl = model.EventUrl;
+
+                await _context.SaveChangesAsync();
+                return model;
+            }
+            catch (Exception )
+            {
+                return null;
+            }
+        }
+    }
+}

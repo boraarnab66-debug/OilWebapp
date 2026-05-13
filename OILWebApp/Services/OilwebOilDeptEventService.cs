@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using OILWebApp.Models;
 using OILWebApp.Services.Interfaces;
+
 namespace OILWebApp.Services
 {
     public class OilwebOilDeptEventService : IOilwebOilDeptEvent
@@ -11,6 +12,22 @@ namespace OILWebApp.Services
         {
             _context = context;
         }
+
+        // Get All Records ← NEW
+        public async Task<List<OilwebOilDeptEventModel>> GetAllRecords()
+        {
+            return await _context.OilwebOilDeptEvents
+                .Select(e => new OilwebOilDeptEventModel
+                {
+                    DeptEventId = e.DeptEventId,
+                    SphereCode = e.SphereCode,
+                    Dcode = e.Dcode,
+                    EventText = e.EventText,
+                    DatePublished = e.DatePublished,
+                    EventUrl = e.EventUrl
+                }).ToListAsync();
+        }
+
         // Get Records
         public async Task<List<OilwebOilDeptEventModel>> GetRecord(int? sphere, int? dcode)
         {
@@ -26,6 +43,7 @@ namespace OILWebApp.Services
                     EventUrl = e.EventUrl
                 }).ToListAsync();
         }
+
         // Get Sub Record
         public async Task<OilwebOilDeptEventModel> GetSubRecord(int? sphere, int? dcode, string deptEventId)
         {
@@ -44,6 +62,7 @@ namespace OILWebApp.Services
                     EventUrl = e.EventUrl
                 }).FirstOrDefaultAsync();
         }
+
         // Add Record
         public async Task<int> AddRecord(OilwebOilDeptEventModel model)
         {
@@ -67,22 +86,20 @@ namespace OILWebApp.Services
                 return 0;
             }
         }
-        // Update Record - FIXED
+
+        // Update Record
         public async Task<OilwebOilDeptEventModel> UpdateRecord(OilwebOilDeptEventModel model)
         {
             try
             {
                 var existing = await _context.OilwebOilDeptEvents
                     .FirstOrDefaultAsync(e => e.DeptEventId == model.DeptEventId);
-
                 if (existing == null) return null;
-
                 // DatePublished is part of primary key - DO NOT update it
                 existing.SphereCode = model.SphereCode;
                 existing.Dcode = model.Dcode;
                 existing.EventText = model.EventText;
                 existing.EventUrl = model.EventUrl;
-
                 await _context.SaveChangesAsync();
                 return model;
             }

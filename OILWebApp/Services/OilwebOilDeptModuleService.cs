@@ -8,10 +8,23 @@ namespace OILWebApp.Services
     public class OilwebOilDeptModuleService : IOilwebOilDeptModule
     {
         private readonly OilDbContext _context;
-
         public OilwebOilDeptModuleService(OilDbContext context)
         {
             _context = context;
+        }
+
+        // Get All Records ← NEW
+        public async Task<List<OilwebOilDeptModuleModel>> GetAllRecords()
+        {
+            return await _context.OilwebOilDeptModules
+                .Select(m => new OilwebOilDeptModuleModel
+                {
+                    Dcode = m.Dcode,
+                    SphereCode = m.SphereCode,
+                    DeptModuleid = m.DeptModuleid,
+                    DeptModuleName = m.DeptModuleName,
+                    ModuleType = m.ModuleType
+                }).ToListAsync();
         }
 
         // Get Records
@@ -60,16 +73,15 @@ namespace OILWebApp.Services
                     DeptModuleName = model.DeptModuleName,
                     ModuleType = model.ModuleType
                 };
-
                 await _context.OilwebOilDeptModules.AddAsync(entity);
                 await _context.SaveChangesAsync();
                 return 1;
             }
-            catch (Exception ex) 
-                {
-                    return 0;
-                }
+            catch (Exception ex)
+            {
+                return 0;
             }
+        }
 
         // Update Record
         public async Task<OilwebOilDeptModuleModel> UpdateRecord(OilwebOilDeptModuleModel model)
@@ -81,12 +93,9 @@ namespace OILWebApp.Services
                         m.Dcode == model.Dcode &&
                         m.SphereCode == model.SphereCode &&
                         m.DeptModuleid == model.DeptModuleid);
-
                 if (existing == null) return null;
-
                 existing.DeptModuleName = model.DeptModuleName;
                 existing.ModuleType = model.ModuleType;
-
                 await _context.SaveChangesAsync();
                 return model;
             }

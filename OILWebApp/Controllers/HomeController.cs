@@ -62,12 +62,9 @@ namespace OILWebApp.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> ListDepartmentDetails(int? sphere, int? dcode)
+        public async Task<IActionResult> ListDepartmentDetails()
         {
-            if (sphere == null || dcode == null)
-                return View(new List<OilwebOilDepartmentDetailModel>());
-
-            var records = await _det.GetRecord(sphere.Value, dcode.Value);
+            var records = await _det.GetAllRecords();
             return View(records);
         }
 
@@ -125,12 +122,9 @@ namespace OILWebApp.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> ListDeptEvents(int? sphere, int? dcode)
+        public async Task<IActionResult> ListDeptEvents()
         {
-            if (sphere == null || dcode == null)
-                return View(new List<OilwebOilDeptEventModel>());
-
-            var records = await _event.GetRecord(sphere, dcode);
+            var records = await _event.GetAllRecords();
             return View(records);
         }
 
@@ -187,12 +181,9 @@ namespace OILWebApp.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> ListDeptModules(int? sphere, int? dcode)
+        public async Task<IActionResult> ListDeptModules()
         {
-            if (sphere == null || dcode == null)
-                return View(new List<OilwebOilDeptModuleModel>());
-
-            var records = await _module.GetRecord(sphere.Value, dcode.Value);
+            var records = await _module.GetAllRecords();
             return View(records);
         }
 

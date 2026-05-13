@@ -15,6 +15,27 @@ namespace OILWebApp.Services
             _context = context;
         }
 
+        // Get All Records ← NEW
+        public async Task<List<OilwebOilDepartmentDetailModel>> GetAllRecords()
+        {
+            return await _context.OilwebOilDepartmentDetails
+                .Select(d => new OilwebOilDepartmentDetailModel
+                {
+                    SphereCode = d.SphereCode,
+                    Dcode = d.Dcode,
+                    HodPhoto = d.HodPhoto,
+                    HodMsg = d.HodMsg,
+                    Dname = d.Dname,
+                    DeptModuleid = d.DeptModuleid,
+                    DeptModuleName = d.DeptModuleName,
+                    ModuleType = d.ModuleType,
+                    DeptSubModid = d.DeptSubModid,
+                    DeptSubModuleText = d.DeptSubModuleText,
+                    DeptSubModuleContent = d.DeptSubModuleContent,
+                    IsActive = d.IsActive
+                }).ToListAsync();
+        }
+
         // Get Records
         public async Task<List<OilwebOilDepartmentDetailModel>> GetRecord(int sphere, int dcode)
         {
@@ -38,7 +59,6 @@ namespace OILWebApp.Services
         }
 
         // Get Sub Record
-
         public async Task<OilwebOilDepartmentDetailModel> GetSubRecord(int sphere, int dcode, int modid, int submodid)
         {
             return await _context.OilwebOilDepartmentDetails
@@ -60,7 +80,6 @@ namespace OILWebApp.Services
                 }).FirstOrDefaultAsync();
         }
 
-
         // Add Record
         public async Task<int> AddRecord(OilwebOilDepartmentDetailModel model)
         {
@@ -81,7 +100,6 @@ namespace OILWebApp.Services
                     DeptSubModuleContent = model.DeptSubModuleContent,
                     IsActive = model.IsActive
                 };
-
                 await _context.OilwebOilDepartmentDetails.AddAsync(entity);
                 await _context.SaveChangesAsync();
                 return 1;
@@ -118,7 +136,7 @@ namespace OILWebApp.Services
                 await _context.SaveChangesAsync();
                 return model;
             }
-            catch (Exception )
+            catch (Exception)
             {
                 return null;
             }

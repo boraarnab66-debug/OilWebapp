@@ -8,5 +8,6 @@ namespace OILWebApp.Services.Interfaces
         Task<OilwebOilDeptModuleModel> GetSubRecord(int sphere, int dcode, int deptModuleid);
         Task<int> AddRecord(OilwebOilDeptModuleModel model);
         Task<OilwebOilDeptModuleModel> UpdateRecord(OilwebOilDeptModuleModel model);
+        Task<List<OilwebOilDeptModuleModel>> GetAllRecords();
     }
 }

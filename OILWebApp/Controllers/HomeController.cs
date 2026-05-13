@@ -62,9 +62,22 @@ namespace OILWebApp.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> EditDepartmentDetails(int sphere, int dcode, int modid, int submodid)
+        public async Task<IActionResult> EditDepartmentDetails(int? sphere, int? dcode, int? modid, int? submodid)
         {
-            OilwebOilDepartmentDetailModel model = await _det.GetSubRecord(sphere, dcode, modid, submodid);
+            // If no values provided show empty search form
+            if (sphere == null || dcode == null || modid == null || submodid == null)
+                return View(new OilwebOilDepartmentDetailModel());
+
+            OilwebOilDepartmentDetailModel model = await _det.GetSubRecord(
+                sphere.Value, dcode.Value, modid.Value, submodid.Value);
+
+            // If record not found show empty search form
+            if (model == null)
+            {
+                ViewBag.Error = "Record not found!";
+                return View(new OilwebOilDepartmentDetailModel());
+            }
+
             return View(model);
         }
 
@@ -106,7 +119,19 @@ namespace OILWebApp.Controllers
         [HttpGet]
         public async Task<IActionResult> EditDeptEvent(int? sphere, int? dcode, string deptEventId)
         {
+            // If no values provided show empty search form
+            if (sphere == null || dcode == null || deptEventId == null)
+                return View(new OilwebOilDeptEventModel());
+
             OilwebOilDeptEventModel model = await _event.GetSubRecord(sphere, dcode, deptEventId);
+
+            // If record not found show empty search form
+            if (model == null)
+            {
+                ViewBag.Error = "Record not found!";
+                return View(new OilwebOilDeptEventModel());
+            }
+
             return View(model);
         }
 
@@ -146,9 +171,22 @@ namespace OILWebApp.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> EditDeptModule(int sphere, int dcode, int deptModuleid)
+        public async Task<IActionResult> EditDeptModule(int? sphere, int? dcode, int? deptModuleid)
         {
-            OilwebOilDeptModuleModel model = await _module.GetSubRecord(sphere, dcode, deptModuleid);
+            // If no values provided show empty search form
+            if (sphere == null || dcode == null || deptModuleid == null)
+                return View(new OilwebOilDeptModuleModel());
+
+            OilwebOilDeptModuleModel model = await _module.GetSubRecord(
+                sphere.Value, dcode.Value, deptModuleid.Value);
+
+            // If record not found show empty search form
+            if (model == null)
+            {
+                ViewBag.Error = "Record not found!";
+                return View(new OilwebOilDeptModuleModel());
+            }
+
             return View(model);
         }
 

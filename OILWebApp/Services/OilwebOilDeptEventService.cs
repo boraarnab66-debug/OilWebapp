@@ -67,22 +67,31 @@ namespace OILWebApp.Services
                 return 0;
             }
         }
-        // Update Record - try/catch removed to expose real error
+        // Update Record - FIXED
         public async Task<OilwebOilDeptEventModel> UpdateRecord(OilwebOilDeptEventModel model)
         {
-            var existing = await _context.OilwebOilDeptEvents
-                .FirstOrDefaultAsync(e => e.DeptEventId == model.DeptEventId);
+            try
+            {
+                var existing = await _context.OilwebOilDeptEvents
+                    .FirstOrDefaultAsync(e => e.DeptEventId == model.DeptEventId);
 
-            if (existing == null) return null;
+                if (existing == null) return null;
 
-            existing.SphereCode = model.SphereCode;
-            existing.Dcode = model.Dcode;
-            existing.EventText = model.EventText;
-            existing.DatePublished = model.DatePublished;
-            existing.EventUrl = model.EventUrl;
+                // DatePublished is part of primary key - DO NOT update it
+                existing.SphereCode = model.SphereCode;
+                existing.Dcode = model.Dcode;
+                existing.EventText = model.EventText;
+                existing.EventUrl = model.EventUrl;
 
-            await _context.SaveChangesAsync();
-            return model;
+                await _context.SaveChangesAsync();
+                return model;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"UpdateRecord Error: {ex.Message}");
+                Console.WriteLine($"Inner Exception: {ex.InnerException?.Message}");
+                return null;
+            }
         }
     }
 }

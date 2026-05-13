@@ -3,19 +3,15 @@
     box-sizing: border-box;
 }
 
-html {
-    height: 100%;
+html, body {
+    margin: 0;
+    padding: 0;
 }
 
 body {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     background: #f0f4f8;
     color: #1a202c;
-    margin: 0;
-    padding: 0;
-    min-height: 100%;
-    display: flex;
-    flex-direction: column;
 }
 
 /* ── Navbar ── */
@@ -24,7 +20,6 @@ body {
     padding: 0 2rem !important;
     height: 60px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-    flex-shrink: 0;
 }
 
 .navbar-brand {
@@ -72,18 +67,6 @@ body {
         background: #ebf8ff;
         color: #185fa5;
     }
-
-/* ── Page Wrapper ── */
-.page-wrapper {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.main-content {
-    flex: 1;
-    padding-bottom: 3rem;
-}
 
 /* ── Hero ── */
 .oil-hero {
@@ -459,13 +442,14 @@ body {
 
 /* ── Footer ── */
 .footer {
-    flex-shrink: 0;
     background: #1a3a5c !important;
     color: rgba(255,255,255,0.6) !important;
     font-size: 13px;
     padding: 16px 0;
-    margin-top: 0 !important;
     width: 100%;
+    display: block !important;
+    position: static !important;
+    clear: both !important;
 }
 
     .footer a {

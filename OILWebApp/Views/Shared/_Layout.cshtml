@@ -9,120 +9,114 @@
     <link rel="stylesheet" href="~/OILWebApp.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <!-- ✅ page-wrapper now wraps EVERYTHING including header -->
-    <div class="page-wrapper">
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm border-bottom mb-0">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">
+                    ⛽ OILWebApp
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
 
-        <header>
-            <nav class="navbar navbar-expand-sm navbar-toggleable-sm border-bottom mb-0">
-                <div class="container-fluid">
-                    <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">
-                        ⛽ OILWebApp
-                    </a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                            data-bs-target=".navbar-collapse"
-                            aria-controls="navbarSupportedContent"
-                            aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                    <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                        <ul class="navbar-nav flex-grow-1">
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                            </li>
+                        <!-- Department Detail -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                Department Detail
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="ListDepartmentDetails">
+                                        📋 View All
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="CreateDepartmentDetail">
+                                        ➕ Create
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="EditDepartmentDetails">
+                                        ✏️ Edit
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
 
-                            <!-- Department Detail -->
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
-                                    Department Detail
-                                </a>
-                                <ul class="dropdown-menu">
-                                    <li>
-                                        <a class="dropdown-item" asp-controller="Home" asp-action="ListDepartmentDetails">
-                                            📋 View All
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item" asp-controller="Home" asp-action="CreateDepartmentDetail">
-                                            ➕ Create
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item" asp-controller="Home" asp-action="EditDepartmentDetails">
-                                            ✏️ Edit
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
+                        <!-- Dept Event -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                Dept Event
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="ListDeptEvents">
+                                        📋 View All
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="CreateDeptEvent">
+                                        ➕ Create
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="EditDeptEvent">
+                                        ✏️ Edit
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
 
-                            <!-- Dept Event -->
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
-                                    Dept Event
-                                </a>
-                                <ul class="dropdown-menu">
-                                    <li>
-                                        <a class="dropdown-item" asp-controller="Home" asp-action="ListDeptEvents">
-                                            📋 View All
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item" asp-controller="Home" asp-action="CreateDeptEvent">
-                                            ➕ Create
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item" asp-controller="Home" asp-action="EditDeptEvent">
-                                            ✏️ Edit
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
-
-                            <!-- Dept Module -->
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
-                                    Dept Module
-                                </a>
-                                <ul class="dropdown-menu">
-                                    <li>
-                                        <a class="dropdown-item" asp-controller="Home" asp-action="ListDeptModules">
-                                            📋 View All
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item" asp-controller="Home" asp-action="CreateDeptModule">
-                                            ➕ Create
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item" asp-controller="Home" asp-action="EditDeptModule">
-                                            ✏️ Edit
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </div>
+                        <!-- Dept Module -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                Dept Module
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="ListDeptModules">
+                                        📋 View All
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="CreateDeptModule">
+                                        ➕ Create
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="EditDeptModule">
+                                        ✏️ Edit
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
                 </div>
-            </nav>
-        </header>
-
-        <main role="main" class="main-content">
-            @RenderBody()
-        </main>
-
-        <footer class="footer border-top">
-            <div class="container text-center">
-                &copy; 2026 OILWebApp &mdash;
-                <a asp-controller="Home" asp-action="Privacy">Privacy Policy</a>
             </div>
-        </footer>
+        </nav>
+    </header>
 
-    </div>
-    <!-- end page-wrapper -->
+    <main role="main" class="pb-4">
+        @RenderBody()
+    </main>
+
+    <footer class="footer border-top mt-5">
+        <div class="container text-center">
+            &copy; 2026 OILWebApp &mdash;
+            <a asp-controller="Home" asp-action="Privacy">Privacy Policy</a>
+        </div>
+    </footer>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

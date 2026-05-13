@@ -461,3 +461,38 @@ body {
     gap: 10px;
     align-items: center;
 }
+/* ── Fix Footer Position ── */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.page-wrapper {
+    min-height: calc(100vh - 60px);
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1;
+    padding-bottom: 2rem;
+}
+
+/* Override footer to always stay at bottom */
+.footer {
+    background: #1a3a5c !important;
+    color: rgba(255,255,255,0.6) !important;
+    font-size: 13px;
+    padding: 16px 0;
+    margin-top: auto !important;
+}
+
+    .footer a {
+        color: rgba(255,255,255,0.75) !important;
+        text-decoration: none;
+    }
+
+        .footer a:hover {
+            color: #fff !important;
+        }

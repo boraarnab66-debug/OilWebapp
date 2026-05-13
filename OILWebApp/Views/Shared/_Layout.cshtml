@@ -107,18 +107,18 @@
         </nav>
     </header>
 
-    <div class="container-fluid px-0">
-        <main role="main">
+    <div class="page-wrapper">
+        <main role="main" class="main-content">
             @RenderBody()
         </main>
-    </div>
 
-    <footer class="footer border-top">
-        <div class="container text-center">
-            &copy; 2026 OILWebApp &mdash;
-            <a asp-controller="Home" asp-action="Privacy">Privacy Policy</a>
-        </div>
-    </footer>
+        <footer class="footer border-top">
+            <div class="container text-center">
+                &copy; 2026 OILWebApp &mdash;
+                <a asp-controller="Home" asp-action="Privacy">Privacy Policy</a>
+            </div>
+        </footer>
+    </div>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

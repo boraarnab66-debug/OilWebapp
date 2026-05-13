@@ -83,20 +83,13 @@ namespace OILWebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> EditDepartmentDetails(OilwebOilDepartmentDetailModel model)
         {
-            // DEBUG: Check ModelState errors
             if (!ModelState.IsValid)
             {
-                var errors = ModelState
-                    .Where(x => x.Value.Errors.Count > 0)
-                    .Select(x => $"{x.Key}: {string.Join(", ", x.Value.Errors.Select(e => e.ErrorMessage))}");
-                ViewBag.Error = "Validation Failed: " + string.Join(" | ", errors);
                 return View(model);
             }
-
             var result = await _det.UpdateRecord(model);
             if (result != null)
                 return RedirectToAction("Index");
-
             ViewBag.Error = "Failed to update record!";
             return View(model);
         }
@@ -142,20 +135,13 @@ namespace OILWebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> EditDeptEvent(OilwebOilDeptEventModel model)
         {
-            // DEBUG: Check ModelState errors
             if (!ModelState.IsValid)
             {
-                var errors = ModelState
-                    .Where(x => x.Value.Errors.Count > 0)
-                    .Select(x => $"{x.Key}: {string.Join(", ", x.Value.Errors.Select(e => e.ErrorMessage))}");
-                ViewBag.Error = "Validation Failed: " + string.Join(" | ", errors);
                 return View(model);
             }
-
             var result = await _event.UpdateRecord(model);
             if (result != null)
                 return RedirectToAction("Index");
-
             ViewBag.Error = "Failed to update record!";
             return View(model);
         }
@@ -202,20 +188,13 @@ namespace OILWebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> EditDeptModule(OilwebOilDeptModuleModel model)
         {
-            // DEBUG: Check ModelState errors
             if (!ModelState.IsValid)
             {
-                var errors = ModelState
-                    .Where(x => x.Value.Errors.Count > 0)
-                    .Select(x => $"{x.Key}: {string.Join(", ", x.Value.Errors.Select(e => e.ErrorMessage))}");
-                ViewBag.Error = "Validation Failed: " + string.Join(" | ", errors);
                 return View(model);
             }
-
             var result = await _module.UpdateRecord(model);
             if (result != null)
                 return RedirectToAction("Index");
-
             ViewBag.Error = "Failed to update record!";
             return View(model);
         }

@@ -64,14 +64,12 @@ namespace OILWebApp.Controllers
         [HttpGet]
         public async Task<IActionResult> EditDepartmentDetails(int? sphere, int? dcode, int? modid, int? submodid)
         {
-            // If no values provided show empty search form
             if (sphere == null || dcode == null || modid == null || submodid == null)
                 return View(new OilwebOilDepartmentDetailModel());
 
             OilwebOilDepartmentDetailModel model = await _det.GetSubRecord(
                 sphere.Value, dcode.Value, modid.Value, submodid.Value);
 
-            // If record not found show empty search form
             if (model == null)
             {
                 ViewBag.Error = "Record not found!";
@@ -85,13 +83,20 @@ namespace OILWebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> EditDepartmentDetails(OilwebOilDepartmentDetailModel model)
         {
+            // DEBUG: Check ModelState errors
             if (!ModelState.IsValid)
             {
+                var errors = ModelState
+                    .Where(x => x.Value.Errors.Count > 0)
+                    .Select(x => $"{x.Key}: {string.Join(", ", x.Value.Errors.Select(e => e.ErrorMessage))}");
+                ViewBag.Error = "Validation Failed: " + string.Join(" | ", errors);
                 return View(model);
             }
+
             var result = await _det.UpdateRecord(model);
             if (result != null)
                 return RedirectToAction("Index");
+
             ViewBag.Error = "Failed to update record!";
             return View(model);
         }
@@ -119,13 +124,11 @@ namespace OILWebApp.Controllers
         [HttpGet]
         public async Task<IActionResult> EditDeptEvent(int? sphere, int? dcode, string deptEventId)
         {
-            // If no values provided show empty search form
             if (sphere == null || dcode == null || deptEventId == null)
                 return View(new OilwebOilDeptEventModel());
 
             OilwebOilDeptEventModel model = await _event.GetSubRecord(sphere, dcode, deptEventId);
 
-            // If record not found show empty search form
             if (model == null)
             {
                 ViewBag.Error = "Record not found!";
@@ -139,13 +142,20 @@ namespace OILWebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> EditDeptEvent(OilwebOilDeptEventModel model)
         {
+            // DEBUG: Check ModelState errors
             if (!ModelState.IsValid)
             {
+                var errors = ModelState
+                    .Where(x => x.Value.Errors.Count > 0)
+                    .Select(x => $"{x.Key}: {string.Join(", ", x.Value.Errors.Select(e => e.ErrorMessage))}");
+                ViewBag.Error = "Validation Failed: " + string.Join(" | ", errors);
                 return View(model);
             }
+
             var result = await _event.UpdateRecord(model);
             if (result != null)
                 return RedirectToAction("Index");
+
             ViewBag.Error = "Failed to update record!";
             return View(model);
         }
@@ -173,14 +183,12 @@ namespace OILWebApp.Controllers
         [HttpGet]
         public async Task<IActionResult> EditDeptModule(int? sphere, int? dcode, int? deptModuleid)
         {
-            // If no values provided show empty search form
             if (sphere == null || dcode == null || deptModuleid == null)
                 return View(new OilwebOilDeptModuleModel());
 
             OilwebOilDeptModuleModel model = await _module.GetSubRecord(
                 sphere.Value, dcode.Value, deptModuleid.Value);
 
-            // If record not found show empty search form
             if (model == null)
             {
                 ViewBag.Error = "Record not found!";
@@ -194,13 +202,20 @@ namespace OILWebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> EditDeptModule(OilwebOilDeptModuleModel model)
         {
+            // DEBUG: Check ModelState errors
             if (!ModelState.IsValid)
             {
+                var errors = ModelState
+                    .Where(x => x.Value.Errors.Count > 0)
+                    .Select(x => $"{x.Key}: {string.Join(", ", x.Value.Errors.Select(e => e.ErrorMessage))}");
+                ViewBag.Error = "Validation Failed: " + string.Join(" | ", errors);
                 return View(model);
             }
+
             var result = await _module.UpdateRecord(model);
             if (result != null)
                 return RedirectToAction("Index");
+
             ViewBag.Error = "Failed to update record!";
             return View(model);
         }

@@ -78,7 +78,8 @@
                         </div>
                         <div class="form-group">
                             <label asp-for="DatePublished" class="control-label"></label>
-                            <input asp-for="DatePublished" class="form-control" />
+                            <!-- ↓ FIXED: added type="datetime-local" -->
+                            <input asp-for="DatePublished" type="datetime-local" class="form-control" />
                             <span asp-validation-for="DatePublished" class="text-danger"></span>
                         </div>
                         <div class="form-group">

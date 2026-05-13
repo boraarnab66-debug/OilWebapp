@@ -1,59 +1,87 @@
-﻿@model IEnumerable<OILWebApp.Models.OilwebOilDeptModuleModel>
+﻿@model List<OILWebApp.Models.OilwebOilDeptModuleModel>
 
 @{
-    ViewData["Title"] = "ListDeptModules";
+    ViewData["Title"] = "Department Modules List";
 }
 
-<h1>ListDeptModules</h1>
+<h1>Department Modules</h1>
+<hr />
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Dcode)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.SphereCode)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.DeptModuleid)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.DeptModuleName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ModuleType)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Dcode)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.SphereCode)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.DeptModuleid)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.DeptModuleName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.ModuleType)
-            </td>
-            <td>
-                @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
-                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
-                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
-            </td>
-        </tr>
+<!-- Search Form -->
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+        Search Records
+    </div>
+    <div class="card-body">
+        <form method="get" class="row">
+            <div class="col-md-3">
+                <label>Sphere Code</label>
+                <input type="number" name="sphere" class="form-control"
+                       value="@Context.Request.Query["sphere"]"
+                       placeholder="Enter Sphere Code" />
+            </div>
+            <div class="col-md-3">
+                <label>Dept Code</label>
+                <input type="number" name="dcode" class="form-control"
+                       value="@Context.Request.Query["dcode"]"
+                       placeholder="Enter Dept Code" />
+            </div>
+            <div class="col-md-3 mt-4">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (Model != null && Model.Count > 0)
+{
+    <div class="card">
+        <div class="card-header bg-success text-white">
+            Records Found: @Model.Count
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Dept Code</th>
+                        <th>Sphere Code</th>
+                        <th>Module ID</th>
+                        <th>Module Name</th>
+                        <th>Module Type</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Dcode</td>
+                            <td>@item.SphereCode</td>
+                            <td>@item.DeptModuleid</td>
+                            <td>@item.DeptModuleName</td>
+                            <td>@item.ModuleType</td>
+                            <td>
+                                <a asp-action="EditDeptModule"
+                                   asp-route-sphere="@item.SphereCode"
+                                   asp-route-dcode="@item.Dcode"
+                                   asp-route-deptModuleid="@item.DeptModuleid"
+                                   class="btn btn-warning btn-sm">Edit</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
 }
-    </tbody>
-</table>
+else
+{
+    <div class="alert alert-info">
+        Please search using Sphere Code and Dept Code to see records.
+    </div>
+}
+
+<div class="mt-3">
+    <a asp-action="CreateDeptModule" class="btn btn-success">Add New</a>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Back to Home</a>
+</div>

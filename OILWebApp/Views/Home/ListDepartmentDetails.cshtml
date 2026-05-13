@@ -1,0 +1,101 @@
+﻿@model IEnumerable<OILWebApp.Models.OilwebOilDepartmentDetailModel>
+
+@{
+    ViewData["Title"] = "ListDepartmentDetails";
+}
+
+<h1>ListDepartmentDetails</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.SphereCode)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Dcode)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.HodPhoto)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.HodMsg)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Dname)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DeptModuleid)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DeptModuleName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ModuleType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DeptSubModid)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DeptSubModuleText)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DeptSubModuleContent)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsActive)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.SphereCode)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Dcode)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.HodPhoto)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.HodMsg)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Dname)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DeptModuleid)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DeptModuleName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ModuleType)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DeptSubModid)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DeptSubModuleText)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DeptSubModuleContent)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsActive)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,65 @@
+﻿@model IEnumerable<OILWebApp.Models.OilwebOilDeptEventModel>
+
+@{
+    ViewData["Title"] = "ListDeptEvents";
+}
+
+<h1>ListDeptEvents</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.DeptEventId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SphereCode)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Dcode)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EventText)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DatePublished)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EventUrl)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.DeptEventId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SphereCode)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Dcode)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EventText)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DatePublished)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EventUrl)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

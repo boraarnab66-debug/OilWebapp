@@ -62,6 +62,16 @@ namespace OILWebApp.Controllers
         }
 
         [HttpGet]
+        public async Task<IActionResult> ListDepartmentDetails(int? sphere, int? dcode)
+        {
+            if (sphere == null || dcode == null)
+                return View(new List<OilwebOilDepartmentDetailModel>());
+
+            var records = await _det.GetRecord(sphere.Value, dcode.Value);
+            return View(records);
+        }
+
+        [HttpGet]
         public async Task<IActionResult> EditDepartmentDetails(int? sphere, int? dcode, int? modid, int? submodid)
         {
             if (sphere == null || dcode == null || modid == null || submodid == null)
@@ -115,6 +125,16 @@ namespace OILWebApp.Controllers
         }
 
         [HttpGet]
+        public async Task<IActionResult> ListDeptEvents(int? sphere, int? dcode)
+        {
+            if (sphere == null || dcode == null)
+                return View(new List<OilwebOilDeptEventModel>());
+
+            var records = await _event.GetRecord(sphere, dcode);
+            return View(records);
+        }
+
+        [HttpGet]
         public async Task<IActionResult> EditDeptEvent(int? sphere, int? dcode, string deptEventId)
         {
             if (sphere == null || dcode == null || deptEventId == null)
@@ -164,6 +184,16 @@ namespace OILWebApp.Controllers
             }
             int status = await _module.AddRecord(model);
             return RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> ListDeptModules(int? sphere, int? dcode)
+        {
+            if (sphere == null || dcode == null)
+                return View(new List<OilwebOilDeptModuleModel>());
+
+            var records = await _module.GetRecord(sphere.Value, dcode.Value);
+            return View(records);
         }
 
         [HttpGet]

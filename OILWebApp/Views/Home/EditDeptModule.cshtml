@@ -1,107 +1,113 @@
 ﻿@model OILWebApp.Models.OilwebOilDeptModuleModel
 
 @{
-    ViewData["Title"] = "EditDeptModule";
+    ViewData["Title"] = "Edit Department Module";
 }
 
-<h1>Edit Department Module</h1>
-<hr />
-
-<!-- Search Form -->
-<div class="card mb-4">
-    <div class="card-header bg-primary text-white">
-        Search Record to Edit
+<div class="container mt-4">
+    <div class="page-header">
+        <h1 class="page-title">✏️ Edit Department Module</h1>
+        <a asp-action="ListDeptModules" class="btn btn-secondary btn-sm">← Back to List</a>
     </div>
-    <div class="card-body">
-        <form method="get" class="row">
-            <div class="col-md-3">
-                <label>Sphere Code</label>
-                <input type="number" name="sphere" class="form-control"
-                       value="@Context.Request.Query["sphere"]"
-                       placeholder="Enter Sphere Code" />
-            </div>
-            <div class="col-md-3">
-                <label>Dept Code</label>
-                <input type="number" name="dcode" class="form-control"
-                       value="@Context.Request.Query["dcode"]"
-                       placeholder="Enter Dept Code" />
-            </div>
-            <div class="col-md-3">
-                <label>Module ID</label>
-                <input type="number" name="deptModuleid" class="form-control"
-                       value="@Context.Request.Query["deptModuleid"]"
-                       placeholder="Enter Module ID" />
-            </div>
-            <div class="col-md-3 mt-2">
-                <button type="submit" class="btn btn-primary">Search</button>
-            </div>
-        </form>
-    </div>
-</div>
 
-@if (ViewBag.Error != null)
-{
-    <div class="alert alert-danger">@ViewBag.Error</div>
-}
-
-<!-- Edit Form - only show if record found -->
-@if (Model != null && Model.Dcode != 0)
-{
-    <div class="card">
-        <div class="card-header bg-warning">
-            Edit Record
+    <div class="search-card mb-4">
+        <div class="search-card-header">🔍 Search Record to Edit</div>
+        <div class="search-card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-3">
+                    <label class="control-label">Sphere Code</label>
+                    <input type="number" name="sphere" class="form-control"
+                           value="@Context.Request.Query["sphere"]"
+                           placeholder="Enter Sphere Code" />
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label">Dept Code</label>
+                    <input type="number" name="dcode" class="form-control"
+                           value="@Context.Request.Query["dcode"]"
+                           placeholder="Enter Dept Code" />
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label">Module ID</label>
+                    <input type="number" name="deptModuleid" class="form-control"
+                           value="@Context.Request.Query["deptModuleid"]"
+                           placeholder="Enter Module ID" />
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary">🔍 Search</button>
+                </div>
+            </form>
         </div>
-        <div class="card-body">
-            <div class="row">
-                <div class="col-md-4">
-                    <form asp-action="EditDeptModule">
-                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                        <div class="form-group">
-                            <label asp-for="Dcode" class="control-label"></label>
-                            <!-- Primary key - readonly -->
-                            <input asp-for="Dcode" class="form-control" readonly />
-                            <span asp-validation-for="Dcode" class="text-danger"></span>
-                        </div>
-                        <div class="form-group">
-                            <label asp-for="SphereCode" class="control-label"></label>
-                            <!-- Primary key - readonly -->
-                            <input asp-for="SphereCode" class="form-control" readonly />
-                            <span asp-validation-for="SphereCode" class="text-danger"></span>
-                        </div>
-                        <div class="form-group">
-                            <label asp-for="DeptModuleid" class="control-label"></label>
-                            <!-- Primary key - readonly -->
-                            <input asp-for="DeptModuleid" class="form-control" readonly />
-                            <span asp-validation-for="DeptModuleid" class="text-danger"></span>
-                        </div>
-                        <div class="form-group">
-                            <label asp-for="DeptModuleName" class="control-label"></label>
-                            <input asp-for="DeptModuleName" class="form-control" />
-                            <span asp-validation-for="DeptModuleName" class="text-danger"></span>
-                        </div>
-                        <div class="form-group">
-                            <label asp-for="ModuleType" class="control-label"></label>
-                            <input asp-for="ModuleType" class="form-control" />
-                            <span asp-validation-for="ModuleType" class="text-danger"></span>
-                        </div>
-                        <div class="form-group">
-                            <input type="submit" value="Save" class="btn btn-primary" />
-                        </div>
-                    </form>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    @if (Model != null && Model.Dcode != 0)
+    {
+        <div class="oil-card">
+            <div class="oil-card-header oil-card-header-amber">
+                <span class="oil-card-title">✏️ Edit Record</span>
+            </div>
+            <div class="oil-card-body">
+                <div class="row">
+                    <div class="col-md-7">
+                        <form asp-action="EditDeptModule">
+                            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                            <div class="form-section">
+                                <div class="form-section-title">Primary Keys — Read Only</div>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label asp-for="Dcode" class="control-label"></label>
+                                            <input asp-for="Dcode" class="form-control" readonly />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label asp-for="SphereCode" class="control-label"></label>
+                                            <input asp-for="SphereCode" class="form-control" readonly />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label asp-for="DeptModuleid" class="control-label"></label>
+                                            <input asp-for="DeptModuleid" class="form-control" readonly />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <div class="form-section-title">Editable Fields</div>
+                                <div class="form-group">
+                                    <label asp-for="DeptModuleName" class="control-label"></label>
+                                    <input asp-for="DeptModuleName" class="form-control" />
+                                    <span asp-validation-for="DeptModuleName" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="ModuleType" class="control-label"></label>
+                                    <input asp-for="ModuleType" class="form-control" />
+                                    <span asp-validation-for="ModuleType" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="mt-actions">
+                                <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+                                <a asp-action="ListDeptModules" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-}
-else
-{
-    <div class="alert alert-info">
-        Please search for a record to edit.
-    </div>
-}
-
-<div class="mt-3">
-    <a asp-action="Index">Back to List</a>
+    }
+    else
+    {
+        <div class="alert alert-info">Please search for a record to edit.</div>
+    }
 </div>
 
 @section Scripts {

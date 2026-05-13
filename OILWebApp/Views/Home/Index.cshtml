@@ -2,8 +2,41 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="oil-hero">
+    <div class="container">
+        <h1>OIL Web Management Portal</h1>
+        <p>Manage department details, events, and modules from one central place</p>
+    </div>
 </div>
 
+<div class="container">
+    <div class="quick-cards">
+        <div class="quick-card">
+            <div class="quick-card-icon icon-blue">🏢</div>
+            <h3>Department Details</h3>
+            <p>View and manage department information, modules and sub-modules</p>
+            <div class="quick-card-actions">
+                <a asp-action="ListDepartmentDetails" class="btn btn-primary btn-sm">View All</a>
+                <a asp-action="CreateDepartmentDetail" class="btn btn-secondary btn-sm">+ Add New</a>
+            </div>
+        </div>
+        <div class="quick-card">
+            <div class="quick-card-icon icon-green">📅</div>
+            <h3>Department Events</h3>
+            <p>Track and manage department events, announcements and activities</p>
+            <div class="quick-card-actions">
+                <a asp-action="ListDeptEvents" class="btn btn-primary btn-sm">View All</a>
+                <a asp-action="CreateDeptEvent" class="btn btn-secondary btn-sm">+ Add New</a>
+            </div>
+        </div>
+        <div class="quick-card">
+            <div class="quick-card-icon icon-amber">📦</div>
+            <h3>Department Modules</h3>
+            <p>Manage department modules and their configurations</p>
+            <div class="quick-card-actions">
+                <a asp-action="ListDeptModules" class="btn btn-primary btn-sm">View All</a>
+                <a asp-action="CreateDeptModule" class="btn btn-secondary btn-sm">+ Add New</a>
+            </div>
+        </div>
+    </div>
+</div>

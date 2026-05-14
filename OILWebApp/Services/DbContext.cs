@@ -40,7 +40,7 @@ public partial class OilDbContext : DbContext
             entity.Property(e => e.DeptSubModuleContent).HasColumnName("dept_sub_module_content");
             entity.Property(e => e.DeptSubModuleText).HasMaxLength(100).HasColumnName("dept_sub_module_text");
             entity.Property(e => e.Dname).HasMaxLength(100).HasColumnName("dname");
-            entity.Property(e => e.HodMsg).HasMaxLength(10).IsFixedLength().HasColumnName("hod_msg");
+            entity.Property(e => e.HodMsg).HasMaxLength(500).HasColumnName("hod_msg");
             entity.Property(e => e.HodPhoto).HasMaxLength(100).IsUnicode(false).HasColumnName("hod_photo");
             entity.Property(e => e.IsActive).HasDefaultValue(true).HasColumnName("is_active");
             entity.Property(e => e.ModuleType).HasMaxLength(100).HasColumnName("module_type");

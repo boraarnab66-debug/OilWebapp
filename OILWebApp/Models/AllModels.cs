@@ -19,7 +19,7 @@ namespace OILWebApp.Models
         [StringLength(100, ErrorMessage = "HOD Photo cannot exceed 100 characters")]
         public string? HodPhoto { get; set; }
 
-        [StringLength(10, ErrorMessage = "HOD Message cannot exceed 10 characters")]
+        [StringLength(500, ErrorMessage = "HOD Message cannot exceed 500 characters")]
         public string? HodMsg { get; set; }
 
         [StringLength(100, ErrorMessage = "Dept Name cannot exceed 100 characters")]

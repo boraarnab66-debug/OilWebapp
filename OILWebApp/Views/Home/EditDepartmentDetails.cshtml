@@ -104,7 +104,9 @@
 
                                 <div class="form-group">
                                     <label asp-for="HodMsg" class="control-label"></label>
-                                    <input asp-for="HodMsg" class="form-control" />
+                                    <textarea asp-for="HodMsg" class="form-control" rows="4"
+                                              placeholder="Enter HOD message"></textarea>
+                                    <span asp-validation-for="HodMsg" class="text-danger"></span>
                                     <span asp-validation-for="HodMsg" class="text-danger"></span>
                                 </div>
                             </div>

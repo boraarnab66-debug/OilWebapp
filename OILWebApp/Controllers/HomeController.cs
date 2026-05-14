@@ -16,11 +16,11 @@ namespace OILWebApp.Controllers
         // Sphere mapping: SphereCode → (Name, DeptCode)
         private static readonly Dictionary<int, (string Name, int DCode)> _sphereMap = new()
         {
-            { 1, ("Human Resources", 10) },
-            { 2, ("Operations", 20) },
-            { 3, ("IT Department", 30) },
-            { 4, ("Logistics", 40) },
-            { 5, ("Finance", 50) }
+            { 1, ("1", 10) },
+            { 2, ("2", 20) },
+            { 3, ("3", 30) },
+            { 4, ("4", 40) },
+            { 5, ("5", 50) }
         };
 
         public HomeController(

@@ -5,8 +5,8 @@ namespace OILWebApp.Models
 {
     public class OilwebOilDepartmentDetailModel
     {
-        [Required(ErrorMessage = "Sphere Name is required")]
-        [Display(Name = "Sphere Name")]
+        [Required(ErrorMessage = "Sphere Code is required")]
+        [Display(Name = "Sphere Code")]
         public int SphereCode { get; set; }
 
         [Display(Name = "Department Code")]
@@ -66,7 +66,7 @@ namespace OILWebApp.Models
         [Display(Name = "Event ID")]
         public string DeptEventId { get; set; } = null!;
 
-        [Display(Name = "Sphere Name")]
+        [Display(Name = "Sphere Code")]
         public int? SphereCode { get; set; }
 
         public string? SphereName { get; set; }
@@ -97,8 +97,8 @@ namespace OILWebApp.Models
         [Display(Name = "Department Code")]
         public int Dcode { get; set; }
 
-        [Required(ErrorMessage = "Sphere Name is required")]
-        [Display(Name = "Sphere Name")]
+        [Required(ErrorMessage = "Sphere Code is required")]
+        [Display(Name = "Sphere Code")]
         public int SphereCode { get; set; }
 
         [Required(ErrorMessage = "Module ID is required")]

@@ -41,7 +41,18 @@
                                 <td><strong>@item.SphereCode</strong></td>
                                 <td>@item.Dcode</td>
                                 <td>@item.Dname</td>
-                                <td>@(item.HodPhoto ?? "-")</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.HodPhoto))
+                                    {
+                                        <img src="@item.HodPhoto"
+                                             alt="HOD Photo"
+                                             style="width:50px; height:50px; border-radius:50%; object-fit:cover;" />
+                                    }
+                                    else
+                                    {
+                                        <span>-</span>
+                                    }
+                                </td>
                                 <td>@(item.HodMsg ?? "-")</td>
                                 <td>@item.DeptModuleName</td>
                                 <td>@item.DeptModuleid</td>

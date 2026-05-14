@@ -1,9 +1,7 @@
 ﻿@model List<OILWebApp.Models.OilwebOilDepartmentDetailModel>
-
 @{
     ViewData["Title"] = "Department Details List";
 }
-
 <div class="container mt-4">
     <div class="page-header">
         <h1 class="page-title">🏢 Department Details</h1>
@@ -12,7 +10,6 @@
             <a asp-action="CreateDepartmentDetail" class="btn btn-success btn-sm">+ Add New</a>
         </div>
     </div>
-
     @if (Model != null && Model.Count > 0)
     {
         <div class="oil-card">
@@ -26,6 +23,8 @@
                             <th>Sphere Code</th>
                             <th>Dept Code</th>
                             <th>Dept Name</th>
+                            <th>HOD Photo</th>
+                            <th>HOD Message</th>
                             <th>Module Name</th>
                             <th>Module ID</th>
                             <th>Sub Module ID</th>
@@ -42,6 +41,8 @@
                                 <td><strong>@item.SphereCode</strong></td>
                                 <td>@item.Dcode</td>
                                 <td>@item.Dname</td>
+                                <td>@(item.HodPhoto ?? "-")</td>
+                                <td>@(item.HodMsg ?? "-")</td>
                                 <td>@item.DeptModuleName</td>
                                 <td>@item.DeptModuleid</td>
                                 <td>@item.DeptSubModid</td>
@@ -76,7 +77,6 @@
     {
         <div class="alert alert-info">No records found.</div>
     }
-
     <div class="mt-actions">
         <a asp-action="Index" class="btn btn-secondary">← Back to Home</a>
     </div>

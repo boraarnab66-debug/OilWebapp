@@ -76,9 +76,20 @@
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
     <script>
-        const deptCodeMap = { 1: 10, 2: 20, 3: 30, 4: 40, 5: 50 };
-        function setDeptCode(val) {
-            document.getElementById('Dcode').value = deptCodeMap[parseInt(val)] || '';
+        // Auto-generated from server — no manual updates needed
+        const deptCodeMap = {
+            @if (ViewBag.SphereMap != null)
+            {
+                    @foreach (var s in (Dictionary<int, (string Name, int DCode)>)ViewBag.SphereMap)
+                    {
+                            @:@s.Key: @s.Value.DCode,
+                    }
+            }
+        };
+
+        function setDeptCode(sphereVal) {
+            const code = deptCodeMap[parseInt(sphereVal)] || '';
+            document.getElementById('Dcode').value = code;
         }
     </script>
 }

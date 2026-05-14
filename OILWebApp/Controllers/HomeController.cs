@@ -13,15 +13,13 @@ namespace OILWebApp.Controllers
         private readonly IOilwebOilDeptEvent _event;
         private readonly IOilwebOilDeptModule _module;
 
-        // Sphere mapping: SphereCode → (Name, DeptCode)
-        private static readonly Dictionary<int, (string Name, int DCode)> _sphereMap = new()
-        {
-            { 1, ("1", 10) },
-            { 2, ("2", 20) },
-            { 3, ("3", 30) },
-            { 4, ("4", 40) },
-            { 5, ("5", 50) },
-        };
+        // NEW - auto-generates as many spheres as you need
+        private static readonly Dictionary<int, (string Name, int DCode)> _sphereMap =
+            Enumerable.Range(1, 50)  // ← just change 50 to your max
+                .ToDictionary(
+                    i => i,
+                    i => (Name: i.ToString(), DCode: i * 10)
+                );
 
         public HomeController(
             IOilwebOilDepartmentDetail det,

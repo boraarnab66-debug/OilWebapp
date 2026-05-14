@@ -1,9 +1,7 @@
 ﻿@model List<OILWebApp.Models.OilwebOilDeptEventModel>
-
 @{
     ViewData["Title"] = "Department Events List";
 }
-
 <div class="container mt-4">
     <div class="page-header">
         <h1 class="page-title">📅 Department Events</h1>
@@ -12,7 +10,6 @@
             <a asp-action="CreateDeptEvent" class="btn btn-success btn-sm">+ Add New</a>
         </div>
     </div>
-
     @if (Model != null && Model.Count > 0)
     {
         <div class="oil-card">
@@ -41,7 +38,21 @@
                                 <td>@item.Dcode</td>
                                 <td>@item.EventText</td>
                                 <td>@item.DatePublished.ToString("dd MMM yyyy HH:mm")</td>
-                                <td>@item.EventUrl</td>
+
+                                {{!-- ← ONLY THIS CHANGED --}}
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.EventUrl))
+                                    {
+                                        <a href="@item.EventUrl" target="_blank" class="text-primary">
+                                            🔗 @item.EventUrl
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span>-</span>
+                                    }
+                                </td>
+
                                 <td>
                                     <a asp-action="EditDeptEvent"
                                        asp-route-sphere="@item.SphereCode"
@@ -60,7 +71,6 @@
     {
         <div class="alert alert-info">No records found.</div>
     }
-
     <div class="mt-actions">
         <a asp-action="Index" class="btn btn-secondary">← Back to Home</a>
     </div>

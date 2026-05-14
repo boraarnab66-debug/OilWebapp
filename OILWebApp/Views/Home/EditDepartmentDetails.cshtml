@@ -87,6 +87,8 @@
 
                             <div class="form-section">
                                 <div class="form-section-title">HOD Info</div>
+
+                                <input type="hidden" asp-for="HodPhoto" />
                                 <div class="form-group">
                                     <label class="control-label">HOD Photo</label>
                                     @if (!string.IsNullOrEmpty(Model?.HodPhoto))

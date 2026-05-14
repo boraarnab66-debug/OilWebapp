@@ -104,9 +104,10 @@ namespace OILWebApp.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            // Handle photo upload ← NEW
+            // Handle photo upload
             if (model.HodPhotoFile != null && model.HodPhotoFile.Length > 0)
             {
+                // New photo uploaded — save it
                 var fileName = Path.GetFileName(model.HodPhotoFile.FileName);
                 var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images", fileName);
                 using (var stream = new FileStream(filePath, FileMode.Create))
@@ -115,6 +116,8 @@ namespace OILWebApp.Controllers
                 }
                 model.HodPhoto = "/images/" + fileName;
             }
+            // If no new file uploaded, model.HodPhoto already has the
+            // existing path from the hidden field — nothing to do
 
             var result = await _det.UpdateRecord(model);
             if (result != null)

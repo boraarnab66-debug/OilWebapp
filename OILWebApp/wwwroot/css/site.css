@@ -312,34 +312,51 @@ body {
     }
 
 /* ── Badges ── */
+/* ── Badges ── */
 .badge-yes {
     background: #f0fff4;
     color: #276749;
     border: 0.5px solid #c6f6d5;
-    padding: 3px 10px;
+    padding: 0 10px; /* Horizontal padding only */
     border-radius: 20px;
     font-size: 11px;
     font-weight: 600;
+    display: inline-flex; /* Fixes vertical float */
+    align-items: center; /* Centers text/icon vertically */
+    justify-content: center; /* Centers text/icon horizontally */
+    height: 24px; /* Consistent height */
+    gap: 4px; /* Space between icon and text */
+    white-space: nowrap; /* Prevents stacking */
 }
 
 .badge-no {
     background: #fff5f5;
     color: #c53030;
     border: 0.5px solid #fed7d7;
-    padding: 3px 10px;
+    padding: 0 10px;
     border-radius: 20px;
     font-size: 11px;
     font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    gap: 4px;
+    white-space: nowrap;
 }
 
 .badge-count {
     background: #ebf8ff;
     color: #185fa5;
     border: 0.5px solid #bee3f8;
-    padding: 3px 12px;
+    padding: 0 12px;
     border-radius: 20px;
     font-size: 12px;
     font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px; /* Slightly taller for record count */
 }
 
 /* ── Forms ── */

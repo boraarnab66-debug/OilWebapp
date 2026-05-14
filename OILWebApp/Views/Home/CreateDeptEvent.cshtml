@@ -1,14 +1,13 @@
 ﻿@model OILWebApp.Models.OilwebOilDeptEventModel
-
 @{
     ViewData["Title"] = "Create Department Event";
+    var sphereList = ViewBag.SphereList as List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>;
 }
 
 <div class="container mt-4">
     <div class="page-header">
         <h1 class="page-title">➕ Create Department Event</h1>
     </div>
-
     <div class="row">
         <div class="col-md-7">
             <form asp-action="CreateDeptEvent">
@@ -17,23 +16,23 @@
                 <div class="form-section">
                     <div class="form-section-title">Event Info</div>
                     <div class="form-group">
-                        <label asp-for="DeptEventId" class="control-label"></label>
-                        <input asp-for="DeptEventId" class="form-control" placeholder="Enter Event ID e.g. EVT001" />
-                        <span asp-validation-for="DeptEventId" class="text-danger"></span>
+                        <label class="control-label">Event ID</label>
+                        <input asp-for="DeptEventId" class="form-control" readonly />
+                        <small class="text-muted">Auto-generated</small>
                     </div>
                     <div class="form-group">
-                        <label asp-for="EventText" class="control-label"></label>
+                        <label class="control-label">Event Description</label>
                         <input asp-for="EventText" class="form-control" placeholder="Enter Event Description" />
                         <span asp-validation-for="EventText" class="text-danger"></span>
                     </div>
                     <div class="form-group">
-                        <label asp-for="DatePublished" class="control-label"></label>
+                        <label class="control-label">Date Published</label>
                         <input asp-for="DatePublished" type="datetime-local" class="form-control" />
                         <span asp-validation-for="DatePublished" class="text-danger"></span>
                     </div>
                     <div class="form-group">
-                        <label asp-for="EventUrl" class="control-label"></label>
-                        <input asp-for="EventUrl" class="form-control" placeholder="e.g. events/annual-meet" />
+                        <label class="control-label">Event URL</label>
+                        <input asp-for="EventUrl" class="form-control" placeholder="e.g. https://example.com/event" />
                         <span asp-validation-for="EventUrl" class="text-danger"></span>
                     </div>
                 </div>
@@ -43,16 +42,26 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label asp-for="SphereCode" class="control-label"></label>
-                                <input asp-for="SphereCode" class="form-control" placeholder="Enter Sphere Code" />
+                                <label class="control-label">Sphere Name</label>
+                                <select name="SphereCode" id="SphereCode" class="form-control"
+                                        onchange="setDeptCode(this.value)">
+                                    <option value="">-- Select Sphere --</option>
+                                    @if (sphereList != null)
+                                    {
+                                        @foreach (var s in sphereList)
+                                        {
+                                            <option value="@s.Value">@s.Text</option>
+                                        }
+                                    }
+                                </select>
                                 <span asp-validation-for="SphereCode" class="text-danger"></span>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label asp-for="Dcode" class="control-label"></label>
-                                <input asp-for="Dcode" class="form-control" placeholder="Enter Dept Code" />
-                                <span asp-validation-for="Dcode" class="text-danger"></span>
+                                <label class="control-label">Department Code</label>
+                                <input asp-for="Dcode" id="Dcode" class="form-control" readonly
+                                       placeholder="Auto-filled from Sphere" />
                             </div>
                         </div>
                     </div>
@@ -71,4 +80,10 @@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+    <script>
+        const deptCodeMap = { 1: 10, 2: 20, 3: 30, 4: 40, 5: 50 };
+        function setDeptCode(val) {
+            document.getElementById('Dcode').value = deptCodeMap[parseInt(val)] || '';
+        }
+    </script>
 }

@@ -1,6 +1,7 @@
 ﻿#nullable disable
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using OILWebApp.Models;
 using OILWebApp.Services.Interfaces;
 
@@ -12,6 +13,16 @@ namespace OILWebApp.Controllers
         private readonly IOilwebOilDeptEvent _event;
         private readonly IOilwebOilDeptModule _module;
 
+        // Sphere mapping: SphereCode → (Name, DeptCode)
+        private static readonly Dictionary<int, (string Name, int DCode)> _sphereMap = new()
+        {
+            { 1, ("Human Resources", 10) },
+            { 2, ("Operations", 20) },
+            { 3, ("IT Department", 30) },
+            { 4, ("Logistics", 40) },
+            { 5, ("Finance", 50) }
+        };
+
         public HomeController(
             IOilwebOilDepartmentDetail det,
             IOilwebOilDeptEvent @event,
@@ -20,6 +31,44 @@ namespace OILWebApp.Controllers
             _det = det;
             _event = @event;
             _module = module;
+        }
+
+        // Helper: pass sphere dropdown to view
+        private void SetSphereViewBag()
+        {
+            ViewBag.SphereList = _sphereMap.Select(s => new SelectListItem
+            {
+                Value = s.Key.ToString(),
+                Text = s.Value.Name
+            }).ToList();
+
+            ViewBag.SphereMap = _sphereMap;
+        }
+
+        // Helper: get sphere name from code
+        private string GetSphereName(int? code)
+        {
+            if (code == null) return "-";
+            return _sphereMap.TryGetValue(code.Value, out var val) ? val.Name : code.ToString();
+        }
+
+        // Helper: auto-generate next Event ID
+        private async Task<string> GenerateNextEventId()
+        {
+            var allEvents = await _event.GetAllRecords();
+            if (allEvents == null || !allEvents.Any())
+                return "EVT001";
+
+            var lastNum = allEvents
+                .Where(e => e.DeptEventId != null && e.DeptEventId.StartsWith("EVT"))
+                .Select(e => {
+                    int.TryParse(e.DeptEventId.Substring(3), out int n);
+                    return n;
+                })
+                .DefaultIfEmpty(0)
+                .Max();
+
+            return $"EVT{(lastNum + 1):D3}";
         }
 
         public IActionResult Index()
@@ -41,12 +90,13 @@ namespace OILWebApp.Controllers
             });
         }
 
-        // Department Detail
+        // ── Department Detail ──────────────────────────────────
+
         [HttpGet]
         public IActionResult CreateDepartmentDetail()
         {
-            OilwebOilDepartmentDetailModel model = new OilwebOilDepartmentDetailModel();
-            return View(model);
+            SetSphereViewBag();
+            return View(new OilwebOilDepartmentDetailModel());
         }
 
         [HttpPost]
@@ -54,27 +104,33 @@ namespace OILWebApp.Controllers
         public async Task<IActionResult> CreateDepartmentDetail(OilwebOilDepartmentDetailModel model)
         {
             if (!ModelState.IsValid)
+            {
+                SetSphereViewBag();
                 return View(model);
+            }
 
-            // Handle photo upload ← NEW
+            // Auto-set Dcode from sphere map
+            if (_sphereMap.TryGetValue(model.SphereCode, out var sphere))
+                model.Dcode = sphere.DCode;
+
+            // Handle photo upload
             if (model.HodPhotoFile != null && model.HodPhotoFile.Length > 0)
             {
                 var fileName = Path.GetFileName(model.HodPhotoFile.FileName);
                 var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images", fileName);
-                using (var stream = new FileStream(filePath, FileMode.Create))
-                {
-                    await model.HodPhotoFile.CopyToAsync(stream);
-                }
+                using var stream = new FileStream(filePath, FileMode.Create);
+                await model.HodPhotoFile.CopyToAsync(stream);
                 model.HodPhoto = "/images/" + fileName;
             }
 
-            int status = await _det.AddRecord(model);
-            return RedirectToAction("Index");
+            await _det.AddRecord(model);
+            return RedirectToAction("ListDepartmentDetails");
         }
 
         [HttpGet]
         public async Task<IActionResult> ListDepartmentDetails()
         {
+            ViewBag.SphereMap = _sphereMap;
             var records = await _det.GetAllRecords();
             return View(records);
         }
@@ -82,18 +138,16 @@ namespace OILWebApp.Controllers
         [HttpGet]
         public async Task<IActionResult> EditDepartmentDetails(int? sphere, int? dcode, int? modid, int? submodid)
         {
+            SetSphereViewBag();
             if (sphere == null || dcode == null || modid == null || submodid == null)
                 return View(new OilwebOilDepartmentDetailModel());
 
-            OilwebOilDepartmentDetailModel model = await _det.GetSubRecord(
-                sphere.Value, dcode.Value, modid.Value, submodid.Value);
-
+            var model = await _det.GetSubRecord(sphere.Value, dcode.Value, modid.Value, submodid.Value);
             if (model == null)
             {
                 ViewBag.Error = "Record not found!";
                 return View(new OilwebOilDepartmentDetailModel());
             }
-
             return View(model);
         }
 
@@ -102,35 +156,40 @@ namespace OILWebApp.Controllers
         public async Task<IActionResult> EditDepartmentDetails(OilwebOilDepartmentDetailModel model)
         {
             if (!ModelState.IsValid)
+            {
+                SetSphereViewBag();
                 return View(model);
+            }
 
-            // Handle photo upload
             if (model.HodPhotoFile != null && model.HodPhotoFile.Length > 0)
             {
-                // New photo uploaded — save it
                 var fileName = Path.GetFileName(model.HodPhotoFile.FileName);
                 var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images", fileName);
-                using (var stream = new FileStream(filePath, FileMode.Create))
-                {
-                    await model.HodPhotoFile.CopyToAsync(stream);
-                }
+                using var stream = new FileStream(filePath, FileMode.Create);
+                await model.HodPhotoFile.CopyToAsync(stream);
                 model.HodPhoto = "/images/" + fileName;
             }
-            // If no new file uploaded, model.HodPhoto already has the
-            // existing path from the hidden field — nothing to do
 
             var result = await _det.UpdateRecord(model);
             if (result != null)
-                return RedirectToAction("Index");
+                return RedirectToAction("ListDepartmentDetails");
+
             ViewBag.Error = "Failed to update record!";
+            SetSphereViewBag();
             return View(model);
         }
 
-        // Dept Event
+        // ── Dept Event ──────────────────────────────────────────
+
         [HttpGet]
-        public IActionResult CreateDeptEvent()
+        public async Task<IActionResult> CreateDeptEvent()
         {
-            OilwebOilDeptEventModel model = new OilwebOilDeptEventModel();
+            SetSphereViewBag();
+            var model = new OilwebOilDeptEventModel
+            {
+                DeptEventId = await GenerateNextEventId(),
+                DatePublished = DateTime.Now
+            };
             return View(model);
         }
 
@@ -140,15 +199,22 @@ namespace OILWebApp.Controllers
         {
             if (!ModelState.IsValid)
             {
+                SetSphereViewBag();
                 return View(model);
             }
-            int status = await _event.AddRecord(model);
-            return RedirectToAction("Index");
+
+            // Auto-set Dcode from sphere
+            if (model.SphereCode.HasValue && _sphereMap.TryGetValue(model.SphereCode.Value, out var s))
+                model.Dcode = s.DCode;
+
+            await _event.AddRecord(model);
+            return RedirectToAction("ListDeptEvents");
         }
 
         [HttpGet]
         public async Task<IActionResult> ListDeptEvents()
         {
+            ViewBag.SphereMap = _sphereMap;
             var records = await _event.GetAllRecords();
             return View(records);
         }
@@ -156,17 +222,16 @@ namespace OILWebApp.Controllers
         [HttpGet]
         public async Task<IActionResult> EditDeptEvent(int? sphere, int? dcode, string deptEventId)
         {
+            SetSphereViewBag();
             if (sphere == null || dcode == null || deptEventId == null)
                 return View(new OilwebOilDeptEventModel());
 
-            OilwebOilDeptEventModel model = await _event.GetSubRecord(sphere, dcode, deptEventId);
-
+            var model = await _event.GetSubRecord(sphere, dcode, deptEventId);
             if (model == null)
             {
                 ViewBag.Error = "Record not found!";
                 return View(new OilwebOilDeptEventModel());
             }
-
             return View(model);
         }
 
@@ -176,21 +241,26 @@ namespace OILWebApp.Controllers
         {
             if (!ModelState.IsValid)
             {
+                SetSphereViewBag();
                 return View(model);
             }
+
             var result = await _event.UpdateRecord(model);
             if (result != null)
-                return RedirectToAction("Index");
+                return RedirectToAction("ListDeptEvents");
+
             ViewBag.Error = "Failed to update record!";
+            SetSphereViewBag();
             return View(model);
         }
 
-        // Dept Module
+        // ── Dept Module ─────────────────────────────────────────
+
         [HttpGet]
         public IActionResult CreateDeptModule()
         {
-            OilwebOilDeptModuleModel model = new OilwebOilDeptModuleModel();
-            return View(model);
+            SetSphereViewBag();
+            return View(new OilwebOilDeptModuleModel());
         }
 
         [HttpPost]
@@ -199,15 +269,22 @@ namespace OILWebApp.Controllers
         {
             if (!ModelState.IsValid)
             {
+                SetSphereViewBag();
                 return View(model);
             }
-            int status = await _module.AddRecord(model);
-            return RedirectToAction("Index");
+
+            // Auto-set Dcode from sphere
+            if (_sphereMap.TryGetValue(model.SphereCode, out var sm))
+                model.Dcode = sm.DCode;
+
+            await _module.AddRecord(model);
+            return RedirectToAction("ListDeptModules");
         }
 
         [HttpGet]
         public async Task<IActionResult> ListDeptModules()
         {
+            ViewBag.SphereMap = _sphereMap;
             var records = await _module.GetAllRecords();
             return View(records);
         }
@@ -215,18 +292,16 @@ namespace OILWebApp.Controllers
         [HttpGet]
         public async Task<IActionResult> EditDeptModule(int? sphere, int? dcode, int? deptModuleid)
         {
+            SetSphereViewBag();
             if (sphere == null || dcode == null || deptModuleid == null)
                 return View(new OilwebOilDeptModuleModel());
 
-            OilwebOilDeptModuleModel model = await _module.GetSubRecord(
-                sphere.Value, dcode.Value, deptModuleid.Value);
-
+            var model = await _module.GetSubRecord(sphere.Value, dcode.Value, deptModuleid.Value);
             if (model == null)
             {
                 ViewBag.Error = "Record not found!";
                 return View(new OilwebOilDeptModuleModel());
             }
-
             return View(model);
         }
 
@@ -236,12 +311,16 @@ namespace OILWebApp.Controllers
         {
             if (!ModelState.IsValid)
             {
+                SetSphereViewBag();
                 return View(model);
             }
+
             var result = await _module.UpdateRecord(model);
             if (result != null)
-                return RedirectToAction("Index");
+                return RedirectToAction("ListDeptModules");
+
             ViewBag.Error = "Failed to update record!";
+            SetSphereViewBag();
             return View(model);
         }
     }

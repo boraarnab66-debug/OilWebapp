@@ -24,7 +24,8 @@ namespace OILWebApp.Services
                     Dcode = e.Dcode,
                     EventText = e.EventText,
                     DatePublished = e.DatePublished,
-                    EventUrl = e.EventUrl
+                    EventUrl = e.EventUrl,
+
                 }).ToListAsync();
         }
 

@@ -1,7 +1,9 @@
 ﻿@model OILWebApp.Models.OilwebOilDepartmentDetailModel
-
 @{
     ViewData["Title"] = "Edit Department Details";
+    var sphereMap = ViewBag.SphereMap as Dictionary<int, (string Name, int DCode)>;
+    string sphereName = (sphereMap != null && Model?.SphereCode > 0 && sphereMap.ContainsKey(Model.SphereCode))
+        ? sphereMap[Model.SphereCode].Name : Model?.SphereCode.ToString();
 }
 
 <div class="container mt-4">
@@ -17,26 +19,22 @@
                 <div class="col-md-3">
                     <label class="control-label">Sphere Code</label>
                     <input type="number" name="sphere" class="form-control"
-                           value="@Context.Request.Query["sphere"]"
-                           placeholder="Enter Sphere Code" />
+                           value="@Context.Request.Query["sphere"]" placeholder="Enter Sphere Code" />
                 </div>
                 <div class="col-md-3">
-                    <label class="control-label">Dept Code</label>
+                    <label class="control-label">Department Code</label>
                     <input type="number" name="dcode" class="form-control"
-                           value="@Context.Request.Query["dcode"]"
-                           placeholder="Enter Dept Code" />
+                           value="@Context.Request.Query["dcode"]" placeholder="Enter Dept Code" />
                 </div>
                 <div class="col-md-3">
                     <label class="control-label">Module ID</label>
                     <input type="number" name="modid" class="form-control"
-                           value="@Context.Request.Query["modid"]"
-                           placeholder="Enter Module ID" />
+                           value="@Context.Request.Query["modid"]" placeholder="Enter Module ID" />
                 </div>
                 <div class="col-md-3">
                     <label class="control-label">Sub Module ID</label>
                     <input type="number" name="submodid" class="form-control"
-                           value="@Context.Request.Query["submodid"]"
-                           placeholder="Enter Sub Module ID" />
+                           value="@Context.Request.Query["submodid"]" placeholder="Enter Sub Module ID" />
                 </div>
                 <div class="col-12">
                     <button type="submit" class="btn btn-primary">🔍 Search</button>
@@ -62,53 +60,54 @@
                         <form asp-action="EditDepartmentDetails" enctype="multipart/form-data">
                             <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
+                            <!-- Hidden primary keys -->
+                            <input type="hidden" asp-for="SphereCode" />
+                            <input type="hidden" asp-for="Dcode" />
+                            <input type="hidden" asp-for="DeptModuleName" />
+                            <input type="hidden" asp-for="DeptSubModid" />
+                            <input type="hidden" asp-for="HodPhoto" />
+
                             <div class="form-section">
-                                <div class="form-section-title">Location Info (Read Only)</div>
+                                <div class="form-section-title">Location Info</div>
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label asp-for="SphereCode" class="control-label"></label>
-                                            <input asp-for="SphereCode" class="form-control" readonly />
+                                            <label class="control-label">Sphere Name</label>
+                                            <input type="text" class="form-control" value="@sphereName" readonly />
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label asp-for="Dcode" class="control-label"></label>
-                                            <input asp-for="Dcode" class="form-control" readonly />
+                                            <label class="control-label">Department Code</label>
+                                            <input type="text" class="form-control" value="@Model.Dcode" readonly />
                                         </div>
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label asp-for="Dname" class="control-label"></label>
-                                    <input asp-for="Dname" class="form-control" placeholder="Enter Department Name" />
+                                    <label class="control-label">Department Name</label>
+                                    <input asp-for="Dname" class="form-control" />
                                     <span asp-validation-for="Dname" class="text-danger"></span>
                                 </div>
                             </div>
 
                             <div class="form-section">
                                 <div class="form-section-title">HOD Info</div>
-
-                                <input type="hidden" asp-for="HodPhoto" />
                                 <div class="form-group">
                                     <label class="control-label">HOD Photo</label>
-                                    @if (!string.IsNullOrEmpty(Model?.HodPhoto))
+                                    @if (!string.IsNullOrEmpty(Model.HodPhoto))
                                     {
                                         <div class="mb-2">
                                             <img src="@Model.HodPhoto"
-                                                 style="width:60px; height:60px; border-radius:50%; object-fit:cover;" />
+                                                 style="width:60px;height:60px;border-radius:50%;object-fit:cover;" />
                                             <small class="text-muted ms-2">Current photo</small>
                                         </div>
                                     }
-                                    <input type="file" name="HodPhotoFile" class="form-control"
-                                           accept="image/*" />
+                                    <input type="file" name="HodPhotoFile" class="form-control" accept="image/*" />
                                     <small class="text-muted">Upload new photo to replace current</small>
                                 </div>
-
                                 <div class="form-group">
-                                    <label asp-for="HodMsg" class="control-label"></label>
-                                    <textarea asp-for="HodMsg" class="form-control" rows="4"
-                                              placeholder="Enter HOD message"></textarea>
-                                    <span asp-validation-for="HodMsg" class="text-danger"></span>
+                                    <label class="control-label">Message from HOD</label>
+                                    <textarea asp-for="HodMsg" class="form-control" rows="4"></textarea>
                                     <span asp-validation-for="HodMsg" class="text-danger"></span>
                                 </div>
                             </div>
@@ -118,44 +117,45 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label asp-for="DeptModuleid" class="control-label"></label>
+                                            <label class="control-label">Module ID</label>
                                             <input asp-for="DeptModuleid" class="form-control" />
                                             <span asp-validation-for="DeptModuleid" class="text-danger"></span>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label asp-for="ModuleType" class="control-label"></label>
+                                            <label class="control-label">Module Type</label>
                                             <input asp-for="ModuleType" class="form-control" />
                                             <span asp-validation-for="ModuleType" class="text-danger"></span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label asp-for="DeptModuleName" class="control-label"></label>
-                                    <input asp-for="DeptModuleName" class="form-control" readonly />
+                                    <label class="control-label">Module Name</label>
+                                    <input type="text" class="form-control"
+                                           value="@Model.DeptModuleName" readonly />
                                 </div>
                             </div>
 
                             <div class="form-section">
                                 <div class="form-section-title">Sub Module Info</div>
                                 <div class="form-group">
-                                    <label asp-for="DeptSubModid" class="control-label"></label>
-                                    <input asp-for="DeptSubModid" class="form-control" readonly />
+                                    <label class="control-label">Sub Module ID</label>
+                                    <input type="text" class="form-control"
+                                           value="@Model.DeptSubModid" readonly />
                                 </div>
                                 <div class="form-group">
-                                    <label asp-for="DeptSubModuleText" class="control-label"></label>
+                                    <label class="control-label">Sub Module Text</label>
                                     <input asp-for="DeptSubModuleText" class="form-control" />
                                     <span asp-validation-for="DeptSubModuleText" class="text-danger"></span>
                                 </div>
                                 <div class="form-group">
-                                    <label asp-for="DeptSubModuleContent" class="control-label"></label>
+                                    <label class="control-label">Sub Module Content</label>
                                     <textarea asp-for="DeptSubModuleContent" class="form-control" rows="3"></textarea>
-                                    <span asp-validation-for="DeptSubModuleContent" class="text-danger"></span>
                                 </div>
                                 <div class="form-group form-check">
                                     <input class="form-check-input" asp-for="IsActive" />
-                                    <label class="form-check-label" asp-for="IsActive">Is Active</label>
+                                    <label class="form-check-label">Is Active</label>
                                 </div>
                             </div>
 

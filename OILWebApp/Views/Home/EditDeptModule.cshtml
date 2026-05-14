@@ -1,7 +1,9 @@
 ﻿@model OILWebApp.Models.OilwebOilDeptModuleModel
-
 @{
     ViewData["Title"] = "Edit Department Module";
+    var sphereMap = ViewBag.SphereMap as Dictionary<int, (string Name, int DCode)>;
+    string SphereName(int code) => (sphereMap != null && sphereMap.ContainsKey(code))
+        ? sphereMap[code].Name : code.ToString();
 }
 
 <div class="container mt-4">
@@ -17,20 +19,17 @@
                 <div class="col-md-3">
                     <label class="control-label">Sphere Code</label>
                     <input type="number" name="sphere" class="form-control"
-                           value="@Context.Request.Query["sphere"]"
-                           placeholder="Enter Sphere Code" />
+                           value="@Context.Request.Query["sphere"]" placeholder="Enter Sphere Code" />
                 </div>
                 <div class="col-md-3">
-                    <label class="control-label">Dept Code</label>
+                    <label class="control-label">Department Code</label>
                     <input type="number" name="dcode" class="form-control"
-                           value="@Context.Request.Query["dcode"]"
-                           placeholder="Enter Dept Code" />
+                           value="@Context.Request.Query["dcode"]" placeholder="Enter Dept Code" />
                 </div>
                 <div class="col-md-3">
                     <label class="control-label">Module ID</label>
                     <input type="number" name="deptModuleid" class="form-control"
-                           value="@Context.Request.Query["deptModuleid"]"
-                           placeholder="Enter Module ID" />
+                           value="@Context.Request.Query["deptModuleid"]" placeholder="Enter Module ID" />
                 </div>
                 <div class="col-12">
                     <button type="submit" class="btn btn-primary">🔍 Search</button>
@@ -56,39 +55,45 @@
                         <form asp-action="EditDeptModule">
                             <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
+                            <!-- Hidden primary keys -->
+                            <input type="hidden" asp-for="Dcode" />
+                            <input type="hidden" asp-for="SphereCode" />
+                            <input type="hidden" asp-for="DeptModuleid" />
+
                             <div class="form-section">
-                                <div class="form-section-title">Primary Keys — Read Only</div>
+                                <div class="form-section-title">Location Info</div>
                                 <div class="row">
-                                    <div class="col-md-4">
+                                    <div class="col-md-6">
                                         <div class="form-group">
-                                            <label asp-for="Dcode" class="control-label"></label>
-                                            <input asp-for="Dcode" class="form-control" readonly />
+                                            <label class="control-label">Sphere Name</label>
+                                            <input type="text" class="form-control"
+                                                   value="@SphereName(Model.SphereCode)" readonly />
                                         </div>
                                     </div>
-                                    <div class="col-md-4">
+                                    <div class="col-md-6">
                                         <div class="form-group">
-                                            <label asp-for="SphereCode" class="control-label"></label>
-                                            <input asp-for="SphereCode" class="form-control" readonly />
+                                            <label class="control-label">Department Code</label>
+                                            <input type="text" class="form-control"
+                                                   value="@Model.Dcode" readonly />
                                         </div>
                                     </div>
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label asp-for="DeptModuleid" class="control-label"></label>
-                                            <input asp-for="DeptModuleid" class="form-control" readonly />
-                                        </div>
-                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label">Module ID</label>
+                                    <input type="text" class="form-control"
+                                           value="@Model.DeptModuleid" readonly />
                                 </div>
                             </div>
 
                             <div class="form-section">
                                 <div class="form-section-title">Editable Fields</div>
                                 <div class="form-group">
-                                    <label asp-for="DeptModuleName" class="control-label"></label>
+                                    <label class="control-label">Module Name</label>
                                     <input asp-for="DeptModuleName" class="form-control" />
                                     <span asp-validation-for="DeptModuleName" class="text-danger"></span>
                                 </div>
                                 <div class="form-group">
-                                    <label asp-for="ModuleType" class="control-label"></label>
+                                    <label class="control-label">Module Type</label>
                                     <input asp-for="ModuleType" class="form-control" />
                                     <span asp-validation-for="ModuleType" class="text-danger"></span>
                                 </div>

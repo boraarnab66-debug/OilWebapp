@@ -1,14 +1,13 @@
 ﻿@model OILWebApp.Models.OilwebOilDepartmentDetailModel
-
 @{
     ViewData["Title"] = "Create Department Detail";
+    var sphereList = ViewBag.SphereList as List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>;
 }
 
 <div class="container mt-4">
     <div class="page-header">
         <h1 class="page-title">➕ Create Department Detail</h1>
     </div>
-
     <div class="row">
         <div class="col-md-7">
             <form asp-action="CreateDepartmentDetail" enctype="multipart/form-data">
@@ -19,21 +18,31 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label asp-for="SphereCode" class="control-label"></label>
-                                <input asp-for="SphereCode" class="form-control" placeholder="Enter Sphere Code" />
+                                <label class="control-label">Sphere Name</label>
+                                <select name="SphereCode" id="SphereCode" class="form-control"
+                                        onchange="setDeptCode(this.value)">
+                                    <option value="">-- Select Sphere --</option>
+                                    @if (sphereList != null)
+                                    {
+                                        @foreach (var s in sphereList)
+                                        {
+                                            <option value="@s.Value">@s.Text</option>
+                                        }
+                                    }
+                                </select>
                                 <span asp-validation-for="SphereCode" class="text-danger"></span>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label asp-for="Dcode" class="control-label"></label>
-                                <input asp-for="Dcode" class="form-control" placeholder="Enter Dept Code" />
-                                <span asp-validation-for="Dcode" class="text-danger"></span>
+                                <label class="control-label">Department Code</label>
+                                <input asp-for="Dcode" id="Dcode" class="form-control" readonly
+                                       placeholder="Auto-filled from Sphere" />
                             </div>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label asp-for="Dname" class="control-label"></label>
+                        <label class="control-label">Department Name</label>
                         <input asp-for="Dname" class="form-control" placeholder="Enter Department Name" />
                         <span asp-validation-for="Dname" class="text-danger"></span>
                     </div>
@@ -43,15 +52,13 @@
                     <div class="form-section-title">HOD Info</div>
                     <div class="form-group">
                         <label class="control-label">HOD Photo</label>
-                        <input type="file" name="HodPhotoFile" class="form-control"
-                               accept="image/*" />
+                        <input type="file" name="HodPhotoFile" class="form-control" accept="image/*" />
                         <small class="text-muted">Upload JPG, PNG or GIF image</small>
                     </div>
                     <div class="form-group">
-                        <label asp-for="HodMsg" class="control-label"></label>
+                        <label class="control-label">Message from HOD</label>
                         <textarea asp-for="HodMsg" class="form-control" rows="4"
                                   placeholder="Enter HOD message"></textarea>
-                        <span asp-validation-for="HodMsg" class="text-danger"></span>
                         <span asp-validation-for="HodMsg" class="text-danger"></span>
                     </div>
                 </div>
@@ -61,21 +68,21 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label asp-for="DeptModuleid" class="control-label"></label>
+                                <label class="control-label">Module ID</label>
                                 <input asp-for="DeptModuleid" class="form-control" placeholder="Enter Module ID" />
                                 <span asp-validation-for="DeptModuleid" class="text-danger"></span>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label asp-for="ModuleType" class="control-label"></label>
+                                <label class="control-label">Module Type</label>
                                 <input asp-for="ModuleType" class="form-control" placeholder="e.g. info, list" />
                                 <span asp-validation-for="ModuleType" class="text-danger"></span>
                             </div>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label asp-for="DeptModuleName" class="control-label"></label>
+                        <label class="control-label">Module Name</label>
                         <input asp-for="DeptModuleName" class="form-control" placeholder="Enter Module Name" />
                         <span asp-validation-for="DeptModuleName" class="text-danger"></span>
                     </div>
@@ -84,23 +91,24 @@
                 <div class="form-section">
                     <div class="form-section-title">Sub Module Info</div>
                     <div class="form-group">
-                        <label asp-for="DeptSubModid" class="control-label"></label>
+                        <label class="control-label">Sub Module ID</label>
                         <input asp-for="DeptSubModid" class="form-control" placeholder="Enter Sub Module ID" />
                         <span asp-validation-for="DeptSubModid" class="text-danger"></span>
                     </div>
                     <div class="form-group">
-                        <label asp-for="DeptSubModuleText" class="control-label"></label>
+                        <label class="control-label">Sub Module Text</label>
                         <input asp-for="DeptSubModuleText" class="form-control" placeholder="Enter Sub Module Text" />
                         <span asp-validation-for="DeptSubModuleText" class="text-danger"></span>
                     </div>
                     <div class="form-group">
-                        <label asp-for="DeptSubModuleContent" class="control-label"></label>
-                        <textarea asp-for="DeptSubModuleContent" class="form-control" rows="3" placeholder="Enter content here"></textarea>
+                        <label class="control-label">Sub Module Content</label>
+                        <textarea asp-for="DeptSubModuleContent" class="form-control" rows="3"
+                                  placeholder="Enter content here"></textarea>
                         <span asp-validation-for="DeptSubModuleContent" class="text-danger"></span>
                     </div>
                     <div class="form-group form-check">
                         <input class="form-check-input" asp-for="IsActive" />
-                        <label class="form-check-label" asp-for="IsActive">Is Active</label>
+                        <label class="form-check-label">Is Active</label>
                     </div>
                 </div>
 
@@ -117,4 +125,13 @@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+    <script>
+        // Sphere → DeptCode map
+        const deptCodeMap = { 1: 10, 2: 20, 3: 30, 4: 40, 5: 50 };
+
+        function setDeptCode(sphereVal) {
+            const code = deptCodeMap[parseInt(sphereVal)] || '';
+            document.getElementById('Dcode').value = code;
+        }
+    </script>
 }

@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Http;
 
 namespace OILWebApp.Models
 {
@@ -12,8 +13,10 @@ namespace OILWebApp.Models
         [Range(1, int.MaxValue, ErrorMessage = "Dept Code must be greater than 0")]
         public int Dcode { get; set; }
 
+        // ← ADD THIS for file upload
+        public IFormFile? HodPhotoFile { get; set; }
+
         [StringLength(100, ErrorMessage = "HOD Photo cannot exceed 100 characters")]
-        [RegularExpression(@"^[a-zA-Z0-9/._-]+$", ErrorMessage = "HOD Photo can only contain letters, numbers, and /._-")]
         public string? HodPhoto { get; set; }
 
         [StringLength(10, ErrorMessage = "HOD Message cannot exceed 10 characters")]
@@ -44,7 +47,6 @@ namespace OILWebApp.Models
         public string? DeptSubModuleText { get; set; }
 
         public string? DeptSubModuleContent { get; set; }
-
         public bool IsActive { get; set; }
     }
 

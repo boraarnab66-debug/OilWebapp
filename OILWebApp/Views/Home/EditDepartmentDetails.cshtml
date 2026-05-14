@@ -59,7 +59,7 @@
             <div class="oil-card-body">
                 <div class="row">
                     <div class="col-md-7">
-                        <form asp-action="EditDepartmentDetails">
+                        <form asp-action="EditDepartmentDetails" enctype="multipart/form-data">
                             <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
                             <div class="form-section">
@@ -88,10 +88,20 @@
                             <div class="form-section">
                                 <div class="form-section-title">HOD Info</div>
                                 <div class="form-group">
-                                    <label asp-for="HodPhoto" class="control-label"></label>
-                                    <input asp-for="HodPhoto" class="form-control" />
-                                    <span asp-validation-for="HodPhoto" class="text-danger"></span>
+                                    <label class="control-label">HOD Photo</label>
+                                    @if (!string.IsNullOrEmpty(Model?.HodPhoto))
+                                    {
+                                        <div class="mb-2">
+                                            <img src="@Model.HodPhoto"
+                                                 style="width:60px; height:60px; border-radius:50%; object-fit:cover;" />
+                                            <small class="text-muted ms-2">Current photo</small>
+                                        </div>
+                                    }
+                                    <input type="file" name="HodPhotoFile" class="form-control"
+                                           accept="image/*" />
+                                    <small class="text-muted">Upload new photo to replace current</small>
                                 </div>
+
                                 <div class="form-group">
                                     <label asp-for="HodMsg" class="control-label"></label>
                                     <input asp-for="HodMsg" class="form-control" />

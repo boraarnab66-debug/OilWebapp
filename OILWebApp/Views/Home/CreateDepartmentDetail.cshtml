@@ -11,7 +11,7 @@
 
     <div class="row">
         <div class="col-md-7">
-            <form asp-action="CreateDepartmentDetail">
+            <form asp-action="CreateDepartmentDetail" enctype="multipart/form-data">
                 <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
                 <div class="form-section">
@@ -42,9 +42,10 @@
                 <div class="form-section">
                     <div class="form-section-title">HOD Info</div>
                     <div class="form-group">
-                        <label asp-for="HodPhoto" class="control-label"></label>
-                        <input asp-for="HodPhoto" class="form-control" placeholder="e.g. photos/hod.jpg" />
-                        <span asp-validation-for="HodPhoto" class="text-danger"></span>
+                        <label class="control-label">HOD Photo</label>
+                        <input type="file" name="HodPhotoFile" class="form-control"
+                               accept="image/*" />
+                        <small class="text-muted">Upload JPG, PNG or GIF image</small>
                     </div>
                     <div class="form-group">
                         <label asp-for="HodMsg" class="control-label"></label>

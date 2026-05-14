@@ -1,4 +1,4 @@
-#nullable disable
+﻿#nullable disable
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using OILWebApp.Models;
@@ -54,9 +54,20 @@ namespace OILWebApp.Controllers
         public async Task<IActionResult> CreateDepartmentDetail(OilwebOilDepartmentDetailModel model)
         {
             if (!ModelState.IsValid)
-            {
                 return View(model);
+
+            // Handle photo upload ← NEW
+            if (model.HodPhotoFile != null && model.HodPhotoFile.Length > 0)
+            {
+                var fileName = Path.GetFileName(model.HodPhotoFile.FileName);
+                var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images", fileName);
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await model.HodPhotoFile.CopyToAsync(stream);
+                }
+                model.HodPhoto = "/images/" + fileName;
             }
+
             int status = await _det.AddRecord(model);
             return RedirectToAction("Index");
         }
@@ -91,9 +102,20 @@ namespace OILWebApp.Controllers
         public async Task<IActionResult> EditDepartmentDetails(OilwebOilDepartmentDetailModel model)
         {
             if (!ModelState.IsValid)
-            {
                 return View(model);
+
+            // Handle photo upload ← NEW
+            if (model.HodPhotoFile != null && model.HodPhotoFile.Length > 0)
+            {
+                var fileName = Path.GetFileName(model.HodPhotoFile.FileName);
+                var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images", fileName);
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await model.HodPhotoFile.CopyToAsync(stream);
+                }
+                model.HodPhoto = "/images/" + fileName;
             }
+
             var result = await _det.UpdateRecord(model);
             if (result != null)
                 return RedirectToAction("Index");

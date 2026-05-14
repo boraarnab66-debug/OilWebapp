@@ -66,15 +66,21 @@
                                 <td>@item.DeptSubModid</td>
                                 <td>@item.DeptSubModuleText</td>
                                 <td>@item.ModuleType</td>
-                                <td>
-                                    @if (item.IsActive)
-                                    {
-                                        <span class="badge-yes">✓ Yes</span>
-                                    }
-                                    else
-                                    {
-                                        <span class="badge-no">✗ No</span>
-                                    }
+                                <td class="text-center">
+                                    <div class="d-flex align-items-center justify-content-center">
+                                        @if (item.IsActive)
+                                        {
+                                            <span class="badge-yes d-inline-flex align-items-center" style="gap: 8px; white-space: nowrap;">
+                                                <i class="bi bi-check-lg"></i> Yes
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge-no d-inline-flex align-items-center" style="gap: 8px; white-space: nowrap;">
+                                                <i class="bi bi-x-lg"></i> No
+                                            </span>
+                                        }
+                                    </div>
                                 </td>
                                 <td>
                                     <a asp-action="EditDepartmentDetails"

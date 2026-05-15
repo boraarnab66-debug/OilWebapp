@@ -12,45 +12,43 @@ namespace OILWebApp.Controllers
         private readonly IOilwebOilDepartmentDetail _det;
         private readonly IOilwebOilDeptEvent _event;
         private readonly IOilwebOilDeptModule _module;
-
-        // NEW - auto-generates as many spheres as you need
-        private static readonly Dictionary<int, (string Name, int DCode)> _sphereMap =
-            Enumerable.Range(1, 50)  // ← just change 50 to your max
-                .ToDictionary(
-                    i => i,
-                    i => (Name: i.ToString(), DCode: i * 10)
-                );
+        private readonly IOilwebOilDepartment _dept;   // NEW
+        private readonly IOilwebOilSphere _sphere;     // NEW
 
         public HomeController(
             IOilwebOilDepartmentDetail det,
             IOilwebOilDeptEvent @event,
-            IOilwebOilDeptModule module)
+            IOilwebOilDeptModule module,
+            IOilwebOilDepartment dept,
+            IOilwebOilSphere sphere)
         {
             _det = det;
             _event = @event;
             _module = module;
+            _dept = dept;
+            _sphere = sphere;
         }
 
-        // Helper: pass sphere dropdown to view
-        private void SetSphereViewBag()
+        // ── Sphere Helpers ─────────────────────────────────────
+        // Loads spheres from DB — used across all dropdowns
+        private async Task SetSphereViewBag()
         {
-            ViewBag.SphereList = _sphereMap.Select(s => new SelectListItem
+            var spheres = await _sphere.GetAllRecords();
+            ViewBag.SphereList = spheres.Select(s => new SelectListItem
             {
-                Value = s.Key.ToString(),
-                Text = s.Value.Name
+                Value = s.SphereCode.ToString(),
+                Text = $"{s.SphereCode} - {s.SphereName}"
             }).ToList();
 
-            ViewBag.SphereMap = _sphereMap;
+            // Keep SphereMap for backward compatibility with existing views
+            ViewBag.SphereMap = spheres.ToDictionary(
+                s => s.SphereCode,
+                s => (Name: s.SphereName ?? s.SphereCode.ToString(),
+                      DCode: s.AddressCode ?? s.SphereCode * 10)
+            );
         }
 
-        // Helper: get sphere name from code
-        private string GetSphereName(int? code)
-        {
-            if (code == null) return "-";
-            return _sphereMap.TryGetValue(code.Value, out var val) ? val.Name : code.ToString();
-        }
-
-        // Helper: auto-generate next Event ID
+        // ── Event ID Generator ─────────────────────────────────
         private async Task<string> GenerateNextEventId()
         {
             var allEvents = await _event.GetAllRecords();
@@ -69,31 +67,23 @@ namespace OILWebApp.Controllers
             return $"EVT{(lastNum + 1):D3}";
         }
 
-        public IActionResult Index()
-        {
-            return View();
-        }
+        // ── Home / Shared ──────────────────────────────────────
 
-        public IActionResult Privacy()
-        {
-            return View();
-        }
+        public IActionResult Index() => View();
+        public IActionResult Privacy() => View();
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
+        public IActionResult Error() => View(new ErrorViewModel
         {
-            return View(new ErrorViewModel
-            {
-                RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
-            });
-        }
+            RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
+        });
 
         // ── Department Detail ──────────────────────────────────
 
         [HttpGet]
-        public IActionResult CreateDepartmentDetail()
+        public async Task<IActionResult> CreateDepartmentDetail()
         {
-            SetSphereViewBag();
+            await SetSphereViewBag();
             return View(new OilwebOilDepartmentDetailModel());
         }
 
@@ -103,15 +93,21 @@ namespace OILWebApp.Controllers
         {
             if (!ModelState.IsValid)
             {
-                SetSphereViewBag();
+                await SetSphereViewBag();
                 return View(model);
             }
 
-            // Auto-set Dcode from sphere map
-            if (_sphereMap.TryGetValue(model.SphereCode, out var sphere))
+            var sphereMap = ViewBag.SphereMap as Dictionary<int, (string Name, int DCode)>;
+            // Re-fetch if viewbag was cleared
+            if (sphereMap == null)
+            {
+                await SetSphereViewBag();
+                sphereMap = ViewBag.SphereMap as Dictionary<int, (string Name, int DCode)>;
+            }
+
+            if (sphereMap != null && sphereMap.TryGetValue(model.SphereCode, out var sphere))
                 model.Dcode = sphere.DCode;
 
-            // Handle photo upload
             if (model.HodPhotoFile != null && model.HodPhotoFile.Length > 0)
             {
                 var fileName = Path.GetFileName(model.HodPhotoFile.FileName);
@@ -128,7 +124,7 @@ namespace OILWebApp.Controllers
         [HttpGet]
         public async Task<IActionResult> ListDepartmentDetails()
         {
-            ViewBag.SphereMap = _sphereMap;
+            await SetSphereViewBag();
             var records = await _det.GetAllRecords();
             return View(records);
         }
@@ -136,7 +132,7 @@ namespace OILWebApp.Controllers
         [HttpGet]
         public async Task<IActionResult> EditDepartmentDetails(int? sphere, int? dcode, int? modid, int? submodid)
         {
-            SetSphereViewBag();
+            await SetSphereViewBag();
             if (sphere == null || dcode == null || modid == null || submodid == null)
                 return View(new OilwebOilDepartmentDetailModel());
 
@@ -155,7 +151,7 @@ namespace OILWebApp.Controllers
         {
             if (!ModelState.IsValid)
             {
-                SetSphereViewBag();
+                await SetSphereViewBag();
                 return View(model);
             }
 
@@ -173,16 +169,16 @@ namespace OILWebApp.Controllers
                 return RedirectToAction("ListDepartmentDetails");
 
             ViewBag.Error = "Failed to update record!";
-            SetSphereViewBag();
+            await SetSphereViewBag();
             return View(model);
         }
 
-        // ── Dept Event ──────────────────────────────────────────
+        // ── Dept Event ─────────────────────────────────────────
 
         [HttpGet]
         public async Task<IActionResult> CreateDeptEvent()
         {
-            SetSphereViewBag();
+            await SetSphereViewBag();
             var model = new OilwebOilDeptEventModel
             {
                 DeptEventId = await GenerateNextEventId(),
@@ -197,13 +193,16 @@ namespace OILWebApp.Controllers
         {
             if (!ModelState.IsValid)
             {
-                SetSphereViewBag();
+                await SetSphereViewBag();
                 return View(model);
             }
 
-            // Auto-set Dcode from sphere
-            if (model.SphereCode.HasValue && _sphereMap.TryGetValue(model.SphereCode.Value, out var s))
-                model.Dcode = s.DCode;
+            if (model.SphereCode.HasValue)
+            {
+                var sphereRec = await _sphere.GetRecord(model.SphereCode.Value);
+                if (sphereRec != null)
+                    model.Dcode = sphereRec.AddressCode ?? model.SphereCode.Value * 10;
+            }
 
             await _event.AddRecord(model);
             return RedirectToAction("ListDeptEvents");
@@ -212,7 +211,7 @@ namespace OILWebApp.Controllers
         [HttpGet]
         public async Task<IActionResult> ListDeptEvents()
         {
-            ViewBag.SphereMap = _sphereMap;
+            await SetSphereViewBag();
             var records = await _event.GetAllRecords();
             return View(records);
         }
@@ -220,7 +219,7 @@ namespace OILWebApp.Controllers
         [HttpGet]
         public async Task<IActionResult> EditDeptEvent(int? sphere, int? dcode, string deptEventId)
         {
-            SetSphereViewBag();
+            await SetSphereViewBag();
             if (sphere == null || dcode == null || deptEventId == null)
                 return View(new OilwebOilDeptEventModel());
 
@@ -239,7 +238,7 @@ namespace OILWebApp.Controllers
         {
             if (!ModelState.IsValid)
             {
-                SetSphereViewBag();
+                await SetSphereViewBag();
                 return View(model);
             }
 
@@ -248,16 +247,16 @@ namespace OILWebApp.Controllers
                 return RedirectToAction("ListDeptEvents");
 
             ViewBag.Error = "Failed to update record!";
-            SetSphereViewBag();
+            await SetSphereViewBag();
             return View(model);
         }
 
-        // ── Dept Module ─────────────────────────────────────────
+        // ── Dept Module ────────────────────────────────────────
 
         [HttpGet]
-        public IActionResult CreateDeptModule()
+        public async Task<IActionResult> CreateDeptModule()
         {
-            SetSphereViewBag();
+            await SetSphereViewBag();
             return View(new OilwebOilDeptModuleModel());
         }
 
@@ -267,13 +266,13 @@ namespace OILWebApp.Controllers
         {
             if (!ModelState.IsValid)
             {
-                SetSphereViewBag();
+                await SetSphereViewBag();
                 return View(model);
             }
 
-            // Auto-set Dcode from sphere
-            if (_sphereMap.TryGetValue(model.SphereCode, out var sm))
-                model.Dcode = sm.DCode;
+            var sphereRec = await _sphere.GetRecord(model.SphereCode);
+            if (sphereRec != null)
+                model.Dcode = sphereRec.AddressCode ?? model.SphereCode * 10;
 
             await _module.AddRecord(model);
             return RedirectToAction("ListDeptModules");
@@ -282,7 +281,7 @@ namespace OILWebApp.Controllers
         [HttpGet]
         public async Task<IActionResult> ListDeptModules()
         {
-            ViewBag.SphereMap = _sphereMap;
+            await SetSphereViewBag();
             var records = await _module.GetAllRecords();
             return View(records);
         }
@@ -290,7 +289,7 @@ namespace OILWebApp.Controllers
         [HttpGet]
         public async Task<IActionResult> EditDeptModule(int? sphere, int? dcode, int? deptModuleid)
         {
-            SetSphereViewBag();
+            await SetSphereViewBag();
             if (sphere == null || dcode == null || deptModuleid == null)
                 return View(new OilwebOilDeptModuleModel());
 
@@ -309,7 +308,7 @@ namespace OILWebApp.Controllers
         {
             if (!ModelState.IsValid)
             {
-                SetSphereViewBag();
+                await SetSphereViewBag();
                 return View(model);
             }
 
@@ -318,8 +317,158 @@ namespace OILWebApp.Controllers
                 return RedirectToAction("ListDeptModules");
 
             ViewBag.Error = "Failed to update record!";
-            SetSphereViewBag();
+            await SetSphereViewBag();
             return View(model);
+        }
+
+        // ── NEW: Department ────────────────────────────────────
+
+        [HttpGet]
+        public async Task<IActionResult> CreateDepartment()
+        {
+            await SetSphereViewBag();
+            return View(new OilwebOilDepartmentModel());
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateDepartment(OilwebOilDepartmentModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                await SetSphereViewBag();
+                return View(model);
+            }
+
+            // Auto-generate next dcode for this sphere
+            model.Dcode = await _dept.GetNextDcodeForSphere(model.SphereCode);
+
+            var result = await _dept.AddRecord(model);
+            if (result == 1)
+                return RedirectToAction("ListDepartments");
+
+            ViewBag.Error = "Failed to create department!";
+            await SetSphereViewBag();
+            return View(model);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> ListDepartments()
+        {
+            await SetSphereViewBag();
+            var records = await _dept.GetAllRecords();
+
+            // Enrich with sphere names
+            var spheres = await _sphere.GetAllRecords();
+            var sphereNameMap = spheres.ToDictionary(s => s.SphereCode, s => s.SphereName);
+            foreach (var r in records)
+                r.SphereName = sphereNameMap.TryGetValue(r.SphereCode, out var name) ? name : r.SphereCode.ToString();
+
+            return View(records);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> EditDepartment(int? sphere, int? dcode)
+        {
+            await SetSphereViewBag();
+            if (sphere == null || dcode == null)
+                return View(new OilwebOilDepartmentModel());
+
+            var model = await _dept.GetSubRecord(sphere.Value, dcode.Value);
+            if (model == null)
+            {
+                ViewBag.Error = "Department not found!";
+                return View(new OilwebOilDepartmentModel());
+            }
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditDepartment(OilwebOilDepartmentModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                await SetSphereViewBag();
+                return View(model);
+            }
+
+            var result = await _dept.UpdateRecord(model);
+            if (result != null)
+                return RedirectToAction("ListDepartments");
+
+            ViewBag.Error = "Failed to update department!";
+            await SetSphereViewBag();
+            return View(model);
+        }
+
+        // ── NEW: Sphere ────────────────────────────────────────
+
+        [HttpGet]
+        public IActionResult CreateSphere()
+        {
+            return View(new OilwebOilSphereModel());
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateSphere(OilwebOilSphereModel model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var result = await _sphere.AddRecord(model);
+            if (result == 1)
+                return RedirectToAction("ListSpheres");
+            if (result == -1)
+                ModelState.AddModelError("SphereCode", "This Sphere Code already exists!");
+
+            return View(model);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> ListSpheres()
+        {
+            var records = await _sphere.GetAllRecords();
+            return View(records);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> EditSphere(int? sphereCode)
+        {
+            if (sphereCode == null)
+                return View(new OilwebOilSphereModel());
+
+            var model = await _sphere.GetRecord(sphereCode.Value);
+            if (model == null)
+            {
+                ViewBag.Error = "Sphere not found!";
+                return View(new OilwebOilSphereModel());
+            }
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditSphere(OilwebOilSphereModel model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var result = await _sphere.UpdateRecord(model);
+            if (result != null)
+                return RedirectToAction("ListSpheres");
+
+            ViewBag.Error = "Failed to update sphere!";
+            return View(model);
+        }
+
+        // ── AJAX: Get departments for a sphere (used in dropdowns) ──
+        [HttpGet]
+        public async Task<IActionResult> GetDepartmentsBySphere(int sphereCode)
+        {
+            var depts = await _dept.GetBySphere(sphereCode);
+            return Json(depts.Select(d => new { d.Dcode, d.Dname }));
         }
     }
 }

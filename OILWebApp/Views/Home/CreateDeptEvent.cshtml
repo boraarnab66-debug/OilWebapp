@@ -42,10 +42,10 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label class="control-label">Sphere Code</label>
+                                <label class="control-label">Sphere Name</label>
                                 <select name="SphereCode" id="SphereCode" class="form-control"
-                                        onchange="setDeptCode(this.value)">
-                                    <option value="">-- Select Sphere Code --</option>
+                                        onchange="loadDepartments(this.value)">
+                                    <option value="">-- Select Sphere --</option>
                                     @if (sphereList != null)
                                     {
                                         @foreach (var s in sphereList)
@@ -59,12 +59,16 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label class="control-label">Department Code</label>
-                                <input asp-for="Dcode" id="Dcode" class="form-control" readonly
-                                       placeholder="Auto-filled from Sphere" />
+                                <label class="control-label">Department</label>
+                                <select id="DeptSelect" class="form-control"
+                                        onchange="setDcode(this.value)" disabled>
+                                    <option value="">-- Select Sphere first --</option>
+                                </select>
                             </div>
                         </div>
                     </div>
+                    <!-- Hidden — submits actual Dcode -->
+                    <input asp-for="Dcode" id="Dcode" type="hidden" />
                 </div>
 
                 <div class="mt-actions">
@@ -81,20 +85,38 @@
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
     <script>
-        // Auto-generated from server — no manual updates needed
-        const deptCodeMap = {
-            @if (ViewBag.SphereMap != null)
-            {
-                    @foreach (var s in (Dictionary<int, (string Name, int DCode)>)ViewBag.SphereMap)
-                    {
-                            @:@s.Key: @s.Value.DCode,
-                    }
-            }
-        };
+        async function loadDepartments(sphereVal) {
+            const select = document.getElementById('DeptSelect');
+            select.innerHTML = '<option value="">Loading...</option>';
+            select.disabled = true;
+            document.getElementById('Dcode').value = '';
 
-        function setDeptCode(sphereVal) {
-            const code = deptCodeMap[parseInt(sphereVal)] || '';
-            document.getElementById('Dcode').value = code;
+            if (!sphereVal) {
+                select.innerHTML = '<option value="">-- Select Sphere first --</option>';
+                return;
+            }
+
+            const res = await fetch(`/Home/GetDepartmentsBySphere?sphereCode=${sphereVal}`);
+            const depts = await res.json();
+
+            select.innerHTML = '<option value="">-- Select Department --</option>';
+            depts.forEach(d => {
+                const opt = document.createElement('option');
+                opt.value = d.dcode;
+                opt.text = `${d.dcode} - ${d.dname}`;
+                select.appendChild(opt);
+            });
+
+            select.disabled = false;
+
+            if (depts.length === 1) {
+                select.value = depts[0].dcode;
+                setDcode(depts[0].dcode);
+            }
+        }
+
+        function setDcode(dcodeVal) {
+            document.getElementById('Dcode').value = dcodeVal;
         }
     </script>
 }

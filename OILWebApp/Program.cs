@@ -12,6 +12,8 @@ builder.Services.AddDbContext<OilDbContext>(options =>
 builder.Services.AddScoped<IOilwebOilDepartmentDetail, OilwebOilDepartmentDetailService>();
 builder.Services.AddScoped<IOilwebOilDeptEvent, OilwebOilDeptEventService>();
 builder.Services.AddScoped<IOilwebOilDeptModule, OilwebOilDeptModuleService>();
+builder.Services.AddScoped<IOilwebOilDepartment, OilwebOilDepartmentService>();
+builder.Services.AddScoped<IOilwebOilSphere, OilwebOilSphereService>();
 
 var app = builder.Build();
 

@@ -26,7 +26,55 @@
                         <li class="nav-item">
                             <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
-                      
+
+                        <!-- Sphere -->
+                        
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                Sphere
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="ListSpheres">
+                                        📋 View All
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="CreateSphere">
+                                        ➕ Create
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="ListSpheres">
+                                        ✏️ Edit
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- Department -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                Department
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="ListDepartments">
+                                        📋 View All
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="CreateDepartment">
+                                        ➕ Create
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="ListDepartments">
+                                        ✏️ Edit
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
 
                         <!-- Department Detail -->
                         <li class="nav-item dropdown">
@@ -99,6 +147,7 @@
                                 </li>
                             </ul>
                         </li>
+
                     </ul>
                 </div>
             </div>

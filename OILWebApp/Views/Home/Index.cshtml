@@ -5,21 +5,43 @@
 <div class="oil-hero">
     <div class="container">
         <h1>OIL Web Management Portal</h1>
-        <p>Manage department details, events, and modules from one central place</p>
+        <p>Manage spheres, departments, events, and modules from one central place</p>
     </div>
 </div>
 
 <div class="container">
     <div class="quick-cards">
+
+        <div class="quick-card">
+            <div class="quick-card-icon icon-purple">🌐</div>
+            <h3>Spheres</h3>
+            <p>Manage spheres — the top-level grouping that departments belong to</p>
+            <div class="quick-card-actions">
+                <a asp-action="ListSpheres" class="btn btn-primary btn-sm">View All</a>
+                <a asp-action="CreateSphere" class="btn btn-secondary btn-sm">+ Add New</a>
+            </div>
+        </div>
+
+        <div class="quick-card">
+            <div class="quick-card-icon icon-teal">🏬</div>
+            <h3>Departments</h3>
+            <p>Manage departments within each sphere — Department Code is auto-assigned</p>
+            <div class="quick-card-actions">
+                <a asp-action="ListDepartments" class="btn btn-primary btn-sm">View All</a>
+                <a asp-action="CreateDepartment" class="btn btn-secondary btn-sm">+ Add New</a>
+            </div>
+        </div>
+
         <div class="quick-card">
             <div class="quick-card-icon icon-blue">🏢</div>
             <h3>Department Details</h3>
-            <p>View and manage department information, modules and sub-modules</p>
+            <p>View and manage department modules, sub-modules and HOD information</p>
             <div class="quick-card-actions">
                 <a asp-action="ListDepartmentDetails" class="btn btn-primary btn-sm">View All</a>
                 <a asp-action="CreateDepartmentDetail" class="btn btn-secondary btn-sm">+ Add New</a>
             </div>
         </div>
+
         <div class="quick-card">
             <div class="quick-card-icon icon-green">📅</div>
             <h3>Department Events</h3>
@@ -29,6 +51,7 @@
                 <a asp-action="CreateDeptEvent" class="btn btn-secondary btn-sm">+ Add New</a>
             </div>
         </div>
+
         <div class="quick-card">
             <div class="quick-card-icon icon-amber">📦</div>
             <h3>Department Modules</h3>
@@ -38,5 +61,6 @@
                 <a asp-action="CreateDeptModule" class="btn btn-secondary btn-sm">+ Add New</a>
             </div>
         </div>
+
     </div>
 </div>

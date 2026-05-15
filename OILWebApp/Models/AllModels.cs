@@ -23,7 +23,7 @@ namespace OILWebApp.Models
         public string? HodMsg { get; set; }
 
         [StringLength(100)]
-        [RegularExpression(@"^[a-zA-Z0-9\s]+$", ErrorMessage = "Department Name can only contain letters, numbers and spaces")]
+        [RegularExpression(@"^[a-zA-Z0-9\s&,.\-]+$", ErrorMessage = "Department Name contains invalid characters")]
         [Display(Name = "Department Name")]
         public string? Dname { get; set; }
 
@@ -32,12 +32,12 @@ namespace OILWebApp.Models
 
         [Required(ErrorMessage = "Module Name is required")]
         [StringLength(100)]
-        [RegularExpression(@"^[a-zA-Z0-9\s]+$", ErrorMessage = "Module Name can only contain letters, numbers and spaces")]
+        [RegularExpression(@"^[a-zA-Z0-9\s&,.\-]+$", ErrorMessage = "Module Name contains invalid characters")]
         [Display(Name = "Module Name")]
         public string DeptModuleName { get; set; } = null!;
 
         [StringLength(100)]
-        [RegularExpression(@"^[a-zA-Z0-9\s]+$", ErrorMessage = "Module Type can only contain letters, numbers and spaces")]
+        [RegularExpression(@"^[a-zA-Z0-9\s&,.\-]+$", ErrorMessage = "Module Type contains invalid characters")]
         [Display(Name = "Module Type")]
         public string? ModuleType { get; set; }
 
@@ -47,7 +47,7 @@ namespace OILWebApp.Models
         public int DeptSubModid { get; set; }
 
         [StringLength(100)]
-        [RegularExpression(@"^[a-zA-Z0-9\s]+$", ErrorMessage = "Sub Module Text can only contain letters, numbers and spaces")]
+        [RegularExpression(@"^[a-zA-Z0-9\s&,.\-]+$", ErrorMessage = "Sub Module Text contains invalid characters")]
         [Display(Name = "Sub Module Text")]
         public string? DeptSubModuleText { get; set; }
 
@@ -77,7 +77,7 @@ namespace OILWebApp.Models
         public string? Dname { get; set; }
 
         [StringLength(500)]
-        [RegularExpression(@"^[a-zA-Z0-9\s.,!?-]+$", ErrorMessage = "Event Description contains invalid characters")]
+        [RegularExpression(@"^[a-zA-Z0-9\s.,!?&\-]+$", ErrorMessage = "Event Description contains invalid characters")]
         [Display(Name = "Event Description")]
         public string? EventText { get; set; }
 
@@ -107,13 +107,69 @@ namespace OILWebApp.Models
         public int DeptModuleid { get; set; }
 
         [StringLength(100)]
-        [RegularExpression(@"^[a-zA-Z0-9\s]+$", ErrorMessage = "Module Name can only contain letters, numbers and spaces")]
+        [RegularExpression(@"^[a-zA-Z0-9\s&,.\-]+$", ErrorMessage = "Module Name contains invalid characters")]
         [Display(Name = "Module Name")]
         public string? DeptModuleName { get; set; }
 
         [StringLength(100)]
-        [RegularExpression(@"^[a-zA-Z0-9\s]+$", ErrorMessage = "Module Type can only contain letters, numbers and spaces")]
+        [RegularExpression(@"^[a-zA-Z0-9\s&,.\-]+$", ErrorMessage = "Module Type contains invalid characters")]
         [Display(Name = "Module Type")]
         public string? ModuleType { get; set; }
+    }
+
+    // ── Department Model ───────────────────────────────────────
+
+    public class OilwebOilDepartmentModel
+    {
+        [Required(ErrorMessage = "Sphere Code is required")]
+        [Display(Name = "Sphere Code")]
+        public int SphereCode { get; set; }
+
+        [Display(Name = "Department Code")]
+        public int Dcode { get; set; }
+
+        [Required(ErrorMessage = "Department Name is required")]
+        [StringLength(100)]
+        [RegularExpression(@"^[a-zA-Z0-9\s&,.\-]+$", ErrorMessage = "Department Name contains invalid characters")]
+        [Display(Name = "Department Name")]
+        public string Dname { get; set; } = null!;
+
+        [StringLength(200)]
+        [Display(Name = "Department URL")]
+        public string? DepyUrl { get; set; }
+
+        [Display(Name = "Status")]
+        public string? Status { get; set; }
+
+        [Display(Name = "Hits")]
+        public int? Hits { get; set; }
+
+        public string? SphereName { get; set; }
+    }
+
+    // ── Sphere Model ───────────────────────────────────────────
+
+    public class OilwebOilSphereModel
+    {
+        [Required(ErrorMessage = "Sphere Code is required")]
+        [Range(1, int.MaxValue, ErrorMessage = "Sphere Code must be greater than 0")]
+        [Display(Name = "Sphere Code")]
+        public int SphereCode { get; set; }
+
+        [Required(ErrorMessage = "Sphere Name is required")]
+        [StringLength(100)]
+        [Display(Name = "Sphere Name")]
+        public string SphereName { get; set; } = null!;
+
+        [Display(Name = "Address Code")]
+        public int? AddressCode { get; set; }
+
+        [StringLength(200)]
+        [Display(Name = "Image URL")]
+        public string? ImageUrl { get; set; }
+
+        [StringLength(200)]
+        [Display(Name = "Sphere Link")]
+        public string? SphereLink { get; set; }
     }
 }

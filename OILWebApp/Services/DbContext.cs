@@ -9,25 +9,25 @@ namespace OILWebApp.Services;
 
 public partial class OilDbContext : DbContext
 {
-    public OilDbContext()
-    {
-    }
+    public OilDbContext() { }
 
-    public OilDbContext(DbContextOptions<OilDbContext> options)
-        : base(options)
-    {
-    }
+    public OilDbContext(DbContextOptions<OilDbContext> options) : base(options) { }
 
-    // CORRECTED - Using Model classes not Service classes
     public virtual DbSet<OilwebOilDepartmentDetail> OilwebOilDepartmentDetails { get; set; }
     public virtual DbSet<OilwebOilDeptEvent> OilwebOilDeptEvents { get; set; }
     public virtual DbSet<OilwebOilDeptModule> OilwebOilDeptModules { get; set; }
+
+    // ── NEW ───────────────────────────────────────────────────
+    public virtual DbSet<OilwebOilDepartment> OilwebOilDepartments { get; set; }
+    public virtual DbSet<OilwebOilSphere> OilwebOilSpheres { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         => optionsBuilder.UseSqlServer("Name=ConnectionStrings:OILDatabase");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        // ── Existing ───────────────────────────────────────────
+
         modelBuilder.Entity<OilwebOilDepartmentDetail>(entity =>
         {
             entity.HasKey(e => new { e.SphereCode, e.Dcode, e.DeptModuleName, e.DeptSubModid });
@@ -67,6 +67,32 @@ public partial class OilDbContext : DbContext
             entity.Property(e => e.DeptModuleid).HasColumnName("dept_moduleid");
             entity.Property(e => e.DeptModuleName).HasMaxLength(100).HasColumnName("dept_module_name");
             entity.Property(e => e.ModuleType).HasMaxLength(100).HasColumnName("module_type");
+        });
+
+        // ── NEW: Department ────────────────────────────────────
+        // Primary key: (sphere_code, dcode) — multiple dcodes can exist per sphere
+        modelBuilder.Entity<OilwebOilDepartment>(entity =>
+        {
+            entity.HasKey(e => new { e.SphereCode, e.Dcode });
+            entity.ToTable("OILWEB_OIL_Department");
+            entity.Property(e => e.SphereCode).HasColumnName("sphere_code");
+            entity.Property(e => e.Dcode).HasColumnName("dcode");
+            entity.Property(e => e.Status).HasMaxLength(20).HasColumnName("status");
+            entity.Property(e => e.Dname).HasMaxLength(100).HasColumnName("dname");
+            entity.Property(e => e.DepyUrl).HasMaxLength(200).HasColumnName("depy_url");
+            entity.Property(e => e.Hits).HasColumnName("hits");
+        });
+
+        // ── NEW: Sphere ────────────────────────────────────────
+        modelBuilder.Entity<OilwebOilSphere>(entity =>
+        {
+            entity.HasKey(e => e.SphereCode);
+            entity.ToTable("OILWEB_OIL_Sphere");
+            entity.Property(e => e.SphereCode).HasColumnName("sphere_code");
+            entity.Property(e => e.SphereName).HasMaxLength(100).HasColumnName("sphere_name");
+            entity.Property(e => e.AddressCode).HasColumnName("address_code");
+            entity.Property(e => e.ImageUrl).HasMaxLength(200).HasColumnName("image_url");
+            entity.Property(e => e.SphereLink).HasMaxLength(200).HasColumnName("sphere_link");
         });
 
         OnModelCreatingPartial(modelBuilder);

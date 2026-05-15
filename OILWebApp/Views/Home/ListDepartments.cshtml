@@ -1,0 +1,72 @@
+﻿@model List<OILWebApp.Models.OilwebOilDepartmentModel>
+@{
+    ViewData["Title"] = "Departments List";
+}
+
+<div class="container mt-4">
+    <div class="page-header">
+        <h1 class="page-title">🏬 Departments</h1>
+        <div class="d-flex gap-2">
+            <span class="badge-count">@Model?.Count records</span>
+            <a asp-action="CreateDepartment" class="btn btn-success btn-sm">+ Add New</a>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <div class="oil-card">
+            <div class="oil-card-header oil-card-header-blue">
+                <span class="oil-card-title">All Departments</span>
+            </div>
+            <div style="overflow-x:auto;">
+                <table class="oil-table">
+                    <thead>
+                        <tr>
+                            <th>Sphere</th>
+                            <th>Dept Code</th>
+                            <th>Department Name</th>
+                            <th>URL</th>
+                            <th>Status</th>
+                            <th>Hits</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td><strong>@(item.SphereName ?? item.SphereCode.ToString())</strong></td>
+                                <td>@item.Dcode</td>
+                                <td>@item.Dname</td>
+                                <td>@(item.DepyUrl ?? "-")</td>
+                                <td>
+                                    @if (item.Status == "Active")
+                                    {
+                                        <span class="badge bg-success">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">@(item.Status ?? "-")</span>
+                                    }
+                                </td>
+                                <td>@(item.Hits ?? 0)</td>
+                                <td>
+                                    <a asp-action="EditDepartment"
+                                       asp-route-sphere="@item.SphereCode"
+                                       asp-route-dcode="@item.Dcode"
+                                       class="btn btn-warning btn-sm">✏️ Edit</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            No departments found. <a asp-action="CreateDepartment">Add the first one.</a>
+        </div>
+    }
+</div>

@@ -1,0 +1,81 @@
+﻿@model OILWebApp.Models.OilwebOilSphereModel
+@{
+    ViewData["Title"] = "Edit Sphere";
+}
+
+<div class="container mt-4">
+    <div class="page-header">
+        <h1 class="page-title">✏️ Edit Sphere</h1>
+        <a asp-action="ListSpheres" class="btn btn-secondary btn-sm">← Back to List</a>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    @if (Model != null && Model.SphereCode != 0)
+    {
+        <div class="oil-card">
+            <div class="oil-card-header oil-card-header-amber">
+                <span class="oil-card-title">✏️ Edit Sphere</span>
+            </div>
+            <div class="oil-card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <form asp-action="EditSphere">
+                            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                            <input type="hidden" asp-for="SphereCode" />
+
+                            <div class="form-section">
+                                <div class="form-section-title">Sphere Info</div>
+                                <div class="form-group">
+                                    <label class="control-label">Sphere Code</label>
+                                    <input type="text" class="form-control"
+                                           value="@Model.SphereCode" readonly />
+                                    <small class="text-muted">Primary key — not editable</small>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label">Sphere Name</label>
+                                    <input asp-for="SphereName" class="form-control" />
+                                    <span asp-validation-for="SphereName" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label">Address Code</label>
+                                    <input asp-for="AddressCode" class="form-control" />
+                                    <span asp-validation-for="AddressCode" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label">Sphere Link</label>
+                                    <input asp-for="SphereLink" class="form-control" />
+                                    <span asp-validation-for="SphereLink" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label">Image URL</label>
+                                    <input asp-for="ImageUrl" class="form-control" />
+                                    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="mt-actions">
+                                <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+                                <a asp-action="ListSpheres" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">Sphere not found.</div>
+    }
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

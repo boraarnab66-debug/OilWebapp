@@ -1,0 +1,60 @@
+﻿@model List<OILWebApp.Models.OilwebOilSphereModel>
+@{
+    ViewData["Title"] = "Spheres List";
+}
+
+<div class="container mt-4">
+    <div class="page-header">
+        <h1 class="page-title">🌐 Spheres</h1>
+        <div class="d-flex gap-2">
+            <span class="badge-count">@Model?.Count records</span>
+            <a asp-action="CreateSphere" class="btn btn-success btn-sm">+ Add New</a>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <div class="oil-card">
+            <div class="oil-card-header oil-card-header-green">
+                <span class="oil-card-title">All Spheres</span>
+            </div>
+            <div style="overflow-x:auto;">
+                <table class="oil-table">
+                    <thead>
+                        <tr>
+                            <th>Sphere Name</th>
+                            <th>Sphere Name</th>
+                            <th>Address Code</th>
+                            <th>Sphere Link</th>
+                            <th>Image URL</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td><strong>@item.SphereCode</strong></td>
+                                <td>@item.SphereName</td>
+                                <td>@item.AddressCode</td>
+                                <td>@(item.SphereLink ?? "-")</td>
+                                <td>@(item.ImageUrl ?? "-")</td>
+                                <td>
+                                    <a asp-action="EditSphere"
+                                       asp-route-sphereCode="@item.SphereCode"
+                                       class="btn btn-warning btn-sm">✏️ Edit</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            No spheres found. <a asp-action="CreateSphere">Add the first one.</a>
+        </div>
+    }
+</div>

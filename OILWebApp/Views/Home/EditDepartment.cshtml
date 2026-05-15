@@ -1,0 +1,92 @@
+﻿@model OILWebApp.Models.OilwebOilDepartmentModel
+@{
+    ViewData["Title"] = "Edit Department";
+}
+
+<div class="container mt-4">
+    <div class="page-header">
+        <h1 class="page-title">✏️ Edit Department</h1>
+        <a asp-action="ListDepartments" class="btn btn-secondary btn-sm">← Back to List</a>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    @if (Model != null && Model.SphereCode != 0)
+    {
+        <div class="oil-card">
+            <div class="oil-card-header oil-card-header-amber">
+                <span class="oil-card-title">✏️ Edit Department</span>
+            </div>
+            <div class="oil-card-body">
+                <div class="row">
+                    <div class="col-md-7">
+                        <form asp-action="EditDepartment">
+                            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                            <input type="hidden" asp-for="SphereCode" />
+                            <input type="hidden" asp-for="Dcode" />
+
+                            <div class="form-section">
+                                <div class="form-section-title">Location Info</div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label">Sphere Name</label>
+                                            <input type="text" class="form-control" value="@Model.SphereName" readonly />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label">Department Code</label>
+                                            <input type="text" class="form-control"
+                                                   value="@Model.Dcode" readonly />
+                                            <small class="text-muted">Auto-assigned, not editable</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <div class="form-section-title">Department Info</div>
+                                <div class="form-group">
+                                    <label class="control-label">Department Name</label>
+                                    <input asp-for="Dname" class="form-control" />
+                                    <span asp-validation-for="Dname" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label">Department URL</label>
+                                    <input asp-for="DepyUrl" class="form-control" placeholder="e.g. hr/index" />
+                                    <span asp-validation-for="DepyUrl" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label">Status</label>
+                                    <select asp-for="Status" class="form-control">
+                                        <option value="Active">Active</option>
+                                        <option value="Inactive">Inactive</option>
+                                    </select>
+                                </div>
+
+                            <div class="mt-actions">
+                                <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+                                <a asp-action="ListDepartments" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">Department not found.</div>
+    }
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

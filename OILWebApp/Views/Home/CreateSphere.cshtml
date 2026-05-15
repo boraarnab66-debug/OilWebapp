@@ -1,0 +1,97 @@
+﻿@model OILWebApp.Models.OilwebOilSphereModel
+@{
+    ViewData["Title"] = "Create Sphere";
+}
+
+<div class="container mt-4">
+    <div class="page-header">
+        <h1 class="page-title">🌐 Create Sphere</h1>
+        <a asp-action="ListSpheres" class="btn btn-secondary btn-sm">← Back to List</a>
+    </div>
+
+    <div class="oil-card">
+        <div class="oil-card-header oil-card-header-green">
+            <span class="oil-card-title">➕ New Sphere</span>
+        </div>
+        <div class="oil-card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <form asp-action="CreateSphere">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <div class="form-section">
+                            <div class="form-section-title">Sphere Info</div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label">Sphere Code</label>
+                                        <input asp-for="SphereCode" class="form-control"
+                                               id="SphereCode" placeholder="e.g. 4" />
+                                        <span asp-validation-for="SphereCode" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label">Address Code</label>
+                                        <input asp-for="AddressCode" class="form-control"
+                                               id="AddressCode" placeholder="Auto: SphereCode x 10" />
+                                        <span asp-validation-for="AddressCode" class="text-danger"></span>
+                                        <small class="text-muted">Auto-filled as Sphere Code x 10</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label">Sphere Name</label>
+                                <input asp-for="SphereName" class="form-control" placeholder="e.g. West Sphere" />
+                                <span asp-validation-for="SphereName" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label">Sphere Link</label>
+                                <input asp-for="SphereLink" class="form-control" placeholder="e.g. west-sphere" />
+                                <span asp-validation-for="SphereLink" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label">Image URL</label>
+                                <input asp-for="ImageUrl" class="form-control" placeholder="e.g. images/west.png" />
+                                <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mt-actions">
+                            <button type="submit" class="btn btn-primary">💾 Create Sphere</button>
+                            <a asp-action="ListSpheres" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="alert alert-info mt-3">
+                        <strong>ℹ️ How it works</strong>
+                        <ul class="mt-2 mb-0">
+                            <li>Enter a unique <strong>Sphere Code</strong> (e.g. 4)</li>
+                            <li><strong>Address Code</strong> auto-fills as Sphere Code x 10</li>
+                            <li>Once created, departments can be added under this sphere</li>
+                            <li>This sphere will appear in all dropdowns across the app</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        document.getElementById('SphereCode').addEventListener('input', function () {
+            const val = parseInt(this.value);
+            if (!isNaN(val) && val > 0) {
+                document.getElementById('AddressCode').value = val * 10;
+            } else {
+                document.getElementById('AddressCode').value = '';
+            }
+        });
+    </script>
+}

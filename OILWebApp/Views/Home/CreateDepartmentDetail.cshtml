@@ -128,18 +128,24 @@
     <script>
         // Auto-generated from server — no manual updates needed
         const deptCodeMap = {
-            @if (ViewBag.SphereMap != null)
-            {
-                    @foreach (var s in (Dictionary<int, (string Name, int DCode)>)ViewBag.SphereMap)
-                    {
-                            @:@s.Key: @s.Value.DCode,
-                    }
-            }
-        };
-
-        function setDeptCode(sphereVal) {
-            const code = deptCodeMap[parseInt(sphereVal)] || '';
-            document.getElementById('Dcode').value = code;
+    @if (ViewBag.SphereMap != null)
+    {
+        var sphereMap = (Dictionary<int, (string Name, int DCode)>)ViewBag.SphereMap;
+        foreach (var s in sphereMap)
+        {
+            // Using @: to output raw text and ensuring the value is treated as a number
+            @:@s.Key: @s.Value.DCode,
         }
+    }
+};
+
+function setDeptCode(sphereVal) {
+    if (!sphereVal) {
+        document.getElementById('Dcode').value = '';
+        return;
+    }
+    const code = deptCodeMap[sphereVal] || '';
+    document.getElementById('Dcode').value = code;
+}
     </script>
 }

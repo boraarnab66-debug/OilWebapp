@@ -311,29 +311,31 @@ body {
         background: #f7fafc;
     }
 
-/* ── Badges ── */
+
 /* ── Badges ── */
 .badge-yes {
     background: #f0fff4;
     color: #276749;
     border: 0.5px solid #c6f6d5;
-    padding: 0 10px; /* Horizontal padding only */
     border-radius: 20px;
     font-size: 11px;
     font-weight: 600;
-    display: inline-flex; /* Fixes vertical float */
-    align-items: center; /* Centers text/icon vertically */
-    justify-content: center; /* Centers text/icon horizontally */
-    height: 24px; /* Consistent height */
-    gap: 4px; /* Space between icon and text */
-    white-space: nowrap; /* Prevents stacking */
+    /* THE ONLY CHANGES NEEDED FOR CENTERING */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 22px; /* Fixed height prevents shifting */
+    padding: 0 12px; /* Equal horizontal spacing */
+    line-height: 1; /* Forces font to stay in the vertical middle */
+    width: fit-content;
+    min-width: 45px; /* Maintains the pill shape */
 }
 
 .badge-no {
     background: #fff5f5;
     color: #c53030;
     border: 0.5px solid #fed7d7;
-    padding: 0 10px;
+    padding: 0 12px;
     border-radius: 20px;
     font-size: 11px;
     font-weight: 600;
@@ -341,8 +343,9 @@ body {
     align-items: center;
     justify-content: center;
     height: 24px;
-    gap: 4px;
-    white-space: nowrap;
+    min-width: 50px;
+    text-align: center;
+    line-height: 1;
 }
 
 .badge-count {
@@ -484,4 +487,14 @@ body {
     display: flex;
     gap: 10px;
     align-items: center;
+}
+
+/* ── Fix Active Badge Centering ── */
+.oil-table th:nth-last-child(2) {
+    text-align: center !important;
+}
+
+.oil-table td:nth-last-child(2) {
+    text-align: center !important;
+    vertical-align: middle !important;
 }

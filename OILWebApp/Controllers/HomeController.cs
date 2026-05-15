@@ -197,13 +197,7 @@ namespace OILWebApp.Controllers
                 return View(model);
             }
 
-            if (model.SphereCode.HasValue)
-            {
-                var sphereRec = await _sphere.GetRecord(model.SphereCode.Value);
-                if (sphereRec != null)
-                    model.Dcode = sphereRec.AddressCode ?? model.SphereCode.Value * 10;
-            }
-
+            // Dcode comes directly from department dropdown — do NOT override it
             await _event.AddRecord(model);
             return RedirectToAction("ListDeptEvents");
         }
@@ -270,9 +264,6 @@ namespace OILWebApp.Controllers
                 return View(model);
             }
 
-            var sphereRec = await _sphere.GetRecord(model.SphereCode);
-            if (sphereRec != null)
-                model.Dcode = sphereRec.AddressCode ?? model.SphereCode * 10;
 
             await _module.AddRecord(model);
             return RedirectToAction("ListDeptModules");

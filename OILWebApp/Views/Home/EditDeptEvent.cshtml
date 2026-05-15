@@ -59,6 +59,8 @@
                             <!-- Hidden primary keys -->
                             <input type="hidden" asp-for="DeptEventId" />
                             <input type="hidden" asp-for="DatePublished" />
+                            <input type="hidden" asp-for="Dcode" />        <!-- ← HIDDEN -->
+                            <input type="hidden" asp-for="SphereCode" />   <!-- ← HIDDEN -->
 
                             <div class="form-section">
                                 <div class="form-section-title">Event Info</div>
@@ -86,8 +88,8 @@
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label class="control-label">Department Code</label>
-                                            <input asp-for="Dcode" class="form-control" />
-                                            <span asp-validation-for="Dcode" class="text-danger"></span>
+                                            <input type="text" class="form-control"
+                                                   value="@Model.Dcode" readonly />
                                         </div>
                                     </div>
                                 </div>

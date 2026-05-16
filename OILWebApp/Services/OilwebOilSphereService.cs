@@ -46,10 +46,10 @@ namespace OILWebApp.Services
         {
             try
             {
-                // Check for duplicate sphere code
+                // Check duplicate sphere name (case-insensitive)
                 var exists = await _context.OilwebOilSpheres
-                    .AnyAsync(s => s.SphereCode == model.SphereCode);
-                if (exists) return -1; // -1 = duplicate
+                    .AnyAsync(s => s.SphereName.ToLower() == model.SphereName.ToLower());
+                if (exists) return -1;
 
                 var entity = new OilwebOilSphere
                 {

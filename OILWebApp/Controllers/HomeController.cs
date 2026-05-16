@@ -12,8 +12,8 @@ namespace OILWebApp.Controllers
         private readonly IOilwebOilDepartmentDetail _det;
         private readonly IOilwebOilDeptEvent _event;
         private readonly IOilwebOilDeptModule _module;
-        private readonly IOilwebOilDepartment _dept;   // NEW
-        private readonly IOilwebOilSphere _sphere;     // NEW
+        private readonly IOilwebOilDepartment _dept;
+        private readonly IOilwebOilSphere _sphere;
 
         public HomeController(
             IOilwebOilDepartmentDetail det,
@@ -30,7 +30,7 @@ namespace OILWebApp.Controllers
         }
 
         // ── Sphere Helpers ─────────────────────────────────────
-        // Loads spheres from DB — used across all dropdowns
+        // Loads spheres from DB — drives all dropdowns across the app
         private async Task SetSphereViewBag()
         {
             var spheres = await _sphere.GetAllRecords();
@@ -40,7 +40,6 @@ namespace OILWebApp.Controllers
                 Text = $"{s.SphereCode} - {s.SphereName}"
             }).ToList();
 
-            // Keep SphereMap for backward compatibility with existing views
             ViewBag.SphereMap = spheres.ToDictionary(
                 s => s.SphereCode,
                 s => (Name: s.SphereName ?? s.SphereCode.ToString(),
@@ -97,17 +96,7 @@ namespace OILWebApp.Controllers
                 return View(model);
             }
 
-            var sphereMap = ViewBag.SphereMap as Dictionary<int, (string Name, int DCode)>;
-            // Re-fetch if viewbag was cleared
-            if (sphereMap == null)
-            {
-                await SetSphereViewBag();
-                sphereMap = ViewBag.SphereMap as Dictionary<int, (string Name, int DCode)>;
-            }
-
-            if (sphereMap != null && sphereMap.TryGetValue(model.SphereCode, out var sphere))
-                model.Dcode = sphere.DCode;
-
+            // Dcode comes from department dropdown — no override needed
             if (model.HodPhotoFile != null && model.HodPhotoFile.Length > 0)
             {
                 var fileName = Path.GetFileName(model.HodPhotoFile.FileName);
@@ -264,7 +253,7 @@ namespace OILWebApp.Controllers
                 return View(model);
             }
 
-
+            // Dcode comes directly from department dropdown — do NOT override it
             await _module.AddRecord(model);
             return RedirectToAction("ListDeptModules");
         }
@@ -312,7 +301,7 @@ namespace OILWebApp.Controllers
             return View(model);
         }
 
-        // ── NEW: Department ────────────────────────────────────
+        // ── Department ─────────────────────────────────────────
 
         [HttpGet]
         public async Task<IActionResult> CreateDepartment()
@@ -335,10 +324,16 @@ namespace OILWebApp.Controllers
             model.Dcode = await _dept.GetNextDcodeForSphere(model.SphereCode);
 
             var result = await _dept.AddRecord(model);
+
             if (result == 1)
                 return RedirectToAction("ListDepartments");
 
-            ViewBag.Error = "Failed to create department!";
+            if (result == -1)
+                ModelState.AddModelError("Dname",
+                    "A department with this name already exists under this sphere!");
+            else
+                ViewBag.Error = "Failed to create department. Please try again.";
+
             await SetSphereViewBag();
             return View(model);
         }
@@ -353,7 +348,8 @@ namespace OILWebApp.Controllers
             var spheres = await _sphere.GetAllRecords();
             var sphereNameMap = spheres.ToDictionary(s => s.SphereCode, s => s.SphereName);
             foreach (var r in records)
-                r.SphereName = sphereNameMap.TryGetValue(r.SphereCode, out var name) ? name : r.SphereCode.ToString();
+                r.SphereName = sphereNameMap.TryGetValue(r.SphereCode, out var name)
+                    ? name : r.SphereCode.ToString();
 
             return View(records);
         }
@@ -371,6 +367,11 @@ namespace OILWebApp.Controllers
                 ViewBag.Error = "Department not found!";
                 return View(new OilwebOilDepartmentModel());
             }
+
+            // Enrich with sphere name for display
+            var sphereRec = await _sphere.GetRecord(sphere.Value);
+            model.SphereName = sphereRec?.SphereName ?? sphere.ToString();
+
             return View(model);
         }
 
@@ -393,7 +394,7 @@ namespace OILWebApp.Controllers
             return View(model);
         }
 
-        // ── NEW: Sphere ────────────────────────────────────────
+        // ── Sphere ─────────────────────────────────────────────
 
         [HttpGet]
         public IActionResult CreateSphere()
@@ -409,10 +410,14 @@ namespace OILWebApp.Controllers
                 return View(model);
 
             var result = await _sphere.AddRecord(model);
+
             if (result == 1)
                 return RedirectToAction("ListSpheres");
+
             if (result == -1)
-                ModelState.AddModelError("SphereCode", "This Sphere Code already exists!");
+                ModelState.AddModelError("SphereName", "A sphere with this name already exists!"); 
+            else
+                ViewBag.Error = "Failed to create sphere. Please try again.";
 
             return View(model);
         }
@@ -454,12 +459,23 @@ namespace OILWebApp.Controllers
             return View(model);
         }
 
-        // ── AJAX: Get departments for a sphere (used in dropdowns) ──
+        // ── AJAX Endpoints ─────────────────────────────────────
+
+        // Get departments for a sphere — used by dropdowns in Create forms
         [HttpGet]
         public async Task<IActionResult> GetDepartmentsBySphere(int sphereCode)
         {
             var depts = await _dept.GetBySphere(sphereCode);
             return Json(depts.Select(d => new { d.Dcode, d.Dname }));
+        }
+
+        // Get next available sphere code — used by CreateSphere page on load
+        [HttpGet]
+        public async Task<IActionResult> GetNextSphereCode()
+        {
+            var spheres = await _sphere.GetAllRecords();
+            int next = spheres.Any() ? spheres.Max(s => s.SphereCode) + 1 : 1;
+            return Json(next);
         }
     }
 }

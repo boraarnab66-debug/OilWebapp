@@ -76,6 +76,14 @@ namespace OILWebApp.Services
         {
             try
             {
+                // Same dept name cannot exist in the same sphere
+                var exists = await _context.OilwebOilDepartments
+                    .AnyAsync(d =>
+                        d.SphereCode == model.SphereCode &&
+                        d.Dname.ToLower() == model.Dname.ToLower());
+
+                if (exists) return -1; // duplicate
+
                 var entity = new OilwebOilDepartment
                 {
                     SphereCode = model.SphereCode,
